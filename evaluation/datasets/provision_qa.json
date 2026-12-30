@@ -1,0 +1,342 @@
+{
+  "version": "1.0.0",
+  "description": "法条问答测试集 - 用于评测法条查询的准确性",
+  "total_count": 30,
+  "difficulty_distribution": {
+    "simple": 15,
+    "medium": 10,
+    "complex": 5
+  },
+  "data": [
+    {
+      "id": "prov_001",
+      "question": "民法典第1032条的内容是什么？",
+      "ground_truth": "自然人享有隐私权。任何组织或者个人不得以刺探、侵扰、泄露、公开等方式侵害他人的隐私权。隐私是自然人的私人生活安宁和不愿为他人知晓的私密空间、私密活动、私密信息。",
+      "difficulty": "simple",
+      "hop_count": 1,
+      "category": "provision_query",
+      "expected_strategy": "provision_first",
+      "key_points": ["隐私权", "私人生活安宁", "私密空间", "私密活动", "私密信息"],
+      "source": "民法典第四编人格权"
+    },
+    {
+      "id": "prov_002",
+      "question": "民法典第1033条规定了哪些侵害隐私权的行为？",
+      "ground_truth": "除法律另有规定或者权利人明确同意外，任何组织或者个人不得实施下列行为：（一）以电话、短信、即时通讯工具、电子邮件、传单等方式侵扰他人的私人生活安宁；（二）进入、拍摄、窥视他人的住宅、宾馆房间等私密空间；（三）拍摄、窥视、窃听、公开他人的私密活动；（四）拍摄、窥视他人身体的私密部位；（五）处理他人的私密信息；（六）以其他方式侵害他人的隐私权。",
+      "difficulty": "simple",
+      "hop_count": 1,
+      "category": "provision_query",
+      "expected_strategy": "provision_first",
+      "key_points": ["侵扰私人生活安宁", "私密空间", "私密活动", "私密部位", "私密信息"],
+      "source": "民法典第四编人格权"
+    },
+    {
+      "id": "prov_003",
+      "question": "民法典关于个人信息的定义是什么？",
+      "ground_truth": "个人信息是以电子或者其他方式记录的能够单独或者与其他信息结合识别特定自然人的各种信息，包括自然人的姓名、出生日期、身份证件号码、生物识别信息、住址、电话号码、电子邮箱、健康信息、行踪信息等。",
+      "difficulty": "simple",
+      "hop_count": 1,
+      "category": "provision_query",
+      "expected_strategy": "provision_first",
+      "key_points": ["电子或其他方式记录", "识别特定自然人", "姓名", "身份证件号码", "生物识别信息"],
+      "source": "民法典第1034条"
+    },
+    {
+      "id": "prov_004",
+      "question": "民法典第26条关于监护的规定是什么？",
+      "ground_truth": "父母对未成年子女负有抚养、教育和保护的义务。成年子女对父母负有赡养、扶助和保护的义务。",
+      "difficulty": "simple",
+      "hop_count": 1,
+      "category": "provision_query",
+      "expected_strategy": "provision_first",
+      "key_points": ["父母", "未成年子女", "抚养", "教育", "保护", "赡养"],
+      "source": "民法典第一编总则"
+    },
+    {
+      "id": "prov_005",
+      "question": "民法典规定的合同无效情形有哪些？",
+      "ground_truth": "有下列情形之一的，合同无效：（一）一方以欺诈、胁迫的手段订立合同，损害国家利益；（二）恶意串通，损害国家、集体或者第三人利益；（三）以合法形式掩盖非法目的；（四）损害社会公共利益；（五）违反法律、行政法规的强制性规定。",
+      "difficulty": "simple",
+      "hop_count": 1,
+      "category": "provision_query",
+      "expected_strategy": "provision_first",
+      "key_points": ["欺诈胁迫", "恶意串通", "合法形式掩盖非法目的", "损害公共利益", "违反强制性规定"],
+      "source": "民法典第三编合同"
+    },
+    {
+      "id": "prov_006",
+      "question": "民法典第188条规定的诉讼时效是多长？",
+      "ground_truth": "向人民法院请求保护民事权利的诉讼时效期间为三年。法律另有规定的，依照其规定。诉讼时效期间自权利人知道或者应当知道权利受到损害以及义务人之日起计算。",
+      "difficulty": "simple",
+      "hop_count": 1,
+      "category": "provision_query",
+      "expected_strategy": "provision_first",
+      "key_points": ["三年", "诉讼时效", "知道或应当知道", "权利受损害"],
+      "source": "民法典第一编总则"
+    },
+    {
+      "id": "prov_007",
+      "question": "民法典关于不当得利的规定是什么？",
+      "ground_truth": "因他人没有法律根据，取得不当利益，受损失的人有权请求其返还不当利益。",
+      "difficulty": "simple",
+      "hop_count": 1,
+      "category": "provision_query",
+      "expected_strategy": "provision_first",
+      "key_points": ["没有法律根据", "不当利益", "返还"],
+      "source": "民法典第985条"
+    },
+    {
+      "id": "prov_008",
+      "question": "民法典第1165条关于过错责任的规定是什么？",
+      "ground_truth": "行为人因过错侵害他人民事权益造成损害的，应当承担侵权责任。依照法律规定推定行为人有过错，其不能证明自己没有过错的，应当承担侵权责任。",
+      "difficulty": "simple",
+      "hop_count": 1,
+      "category": "provision_query",
+      "expected_strategy": "provision_first",
+      "key_points": ["过错", "侵权责任", "过错推定"],
+      "source": "民法典第七编侵权责任"
+    },
+    {
+      "id": "prov_009",
+      "question": "民法典关于遗嘱的形式有哪些规定？",
+      "ground_truth": "遗嘱可以采用自书遗嘱、代书遗嘱、打印遗嘱、录音录像遗嘱、口头遗嘱、公证遗嘱等形式。",
+      "difficulty": "simple",
+      "hop_count": 1,
+      "category": "provision_query",
+      "expected_strategy": "provision_first",
+      "key_points": ["自书遗嘱", "代书遗嘱", "打印遗嘱", "录音录像遗嘱", "口头遗嘱", "公证遗嘱"],
+      "source": "民法典第六编继承"
+    },
+    {
+      "id": "prov_010",
+      "question": "民法典第1043条关于家庭关系的规定是什么？",
+      "ground_truth": "家庭应当树立优良家风，弘扬家庭美德，重视家庭文明建设。夫妻应当互相忠实，互相尊重，互相关爱；家庭成员应当敬老爱幼，互相帮助，维护平等、和睦、文明的婚姻家庭关系。",
+      "difficulty": "simple",
+      "hop_count": 1,
+      "category": "provision_query",
+      "expected_strategy": "provision_first",
+      "key_points": ["家风", "家庭美德", "互相忠实", "敬老爱幼"],
+      "source": "民法典第五编婚姻家庭"
+    },
+    {
+      "id": "prov_011",
+      "question": "民法典第240条关于所有权的规定是什么？",
+      "ground_truth": "所有权人对自己的不动产或者动产，依法享有占有、使用、收益和处分的权利。",
+      "difficulty": "simple",
+      "hop_count": 1,
+      "category": "provision_query",
+      "expected_strategy": "provision_first",
+      "key_points": ["所有权", "占有", "使用", "收益", "处分"],
+      "source": "民法典第二编物权"
+    },
+    {
+      "id": "prov_012",
+      "question": "民法典第577条关于违约责任的规定是什么？",
+      "ground_truth": "当事人一方不履行合同义务或者履行合同义务不符合约定的，应当承担继续履行、采取补救措施或者赔偿损失等违约责任。",
+      "difficulty": "simple",
+      "hop_count": 1,
+      "category": "provision_query",
+      "expected_strategy": "provision_first",
+      "key_points": ["不履行合同义务", "继续履行", "补救措施", "赔偿损失"],
+      "source": "民法典第三编合同"
+    },
+    {
+      "id": "prov_013",
+      "question": "民法典第1176条关于自甘风险的规定是什么？",
+      "ground_truth": "自愿参加具有一定风险的文体活动，因其他参加者的行为受到损害的，受害人不得请求其他参加者承担侵权责任；但是，其他参加者对损害的发生有故意或者重大过失的除外。",
+      "difficulty": "simple",
+      "hop_count": 1,
+      "category": "provision_query",
+      "expected_strategy": "provision_first",
+      "key_points": ["自愿参加", "文体活动", "风险", "故意或重大过失"],
+      "source": "民法典第七编侵权责任"
+    },
+    {
+      "id": "prov_014",
+      "question": "民法典第1053条关于可撤销婚姻的规定是什么？",
+      "ground_truth": "一方患有重大疾病的，应当在结婚登记前如实告知另一方；不如实告知的，另一方可以向人民法院请求撤销婚姻。请求撤销婚姻的，应当自知道或者应当知道撤销事由之日起一年内提出。",
+      "difficulty": "simple",
+      "hop_count": 1,
+      "category": "provision_query",
+      "expected_strategy": "provision_first",
+      "key_points": ["重大疾病", "如实告知", "撤销婚姻", "一年内"],
+      "source": "民法典第五编婚姻家庭"
+    },
+    {
+      "id": "prov_015",
+      "question": "民法典第9条规定的绿色原则是什么？",
+      "ground_truth": "民事主体从事民事活动，应当有利于节约资源、保护生态环境。",
+      "difficulty": "simple",
+      "hop_count": 1,
+      "category": "provision_query",
+      "expected_strategy": "provision_first",
+      "key_points": ["节约资源", "保护生态环境", "绿色原则"],
+      "source": "民法典第一编总则"
+    },
+    {
+      "id": "prov_016",
+      "question": "民法典中关于隐私权的保护范围包括哪些方面？请结合第1032条和第1033条说明。",
+      "ground_truth": "根据民法典第1032条，隐私权保护的范围包括：私人生活安宁、私密空间、私密活动和私密信息。第1033条进一步规定了具体的侵权行为类型，包括：以电话短信等方式侵扰私人生活安宁、进入拍摄窥视私密空间、拍摄窥视窃听公开私密活动、拍摄窥视身体私密部位、处理私密信息等。这些规定共同构成了对自然人隐私权的全面保护体系。",
+      "difficulty": "medium",
+      "hop_count": 2,
+      "category": "provision_query",
+      "expected_strategy": "provision_first",
+      "key_points": ["私人生活安宁", "私密空间", "私密活动", "私密信息", "侵权行为类型"],
+      "source": "民法典第1032条、第1033条"
+    },
+    {
+      "id": "prov_017",
+      "question": "民法典关于法定继承人的顺序和范围是如何规定的？",
+      "ground_truth": "根据民法典第1127条，遗产按照下列顺序继承：第一顺序：配偶、子女、父母；第二顺序：兄弟姐妹、祖父母、外祖父母。继承开始后，由第一顺序继承人继承，第二顺序继承人不继承；没有第一顺序继承人继承的，由第二顺序继承人继承。同一顺序继承人继承遗产的份额，一般应当均等。",
+      "difficulty": "medium",
+      "hop_count": 1,
+      "category": "provision_query",
+      "expected_strategy": "provision_first",
+      "key_points": ["第一顺序", "第二顺序", "配偶子女父母", "兄弟姐妹祖父母外祖父母", "均等"],
+      "source": "民法典第六编继承"
+    },
+    {
+      "id": "prov_018",
+      "question": "民法典关于居住权的设立和消灭有哪些规定？",
+      "ground_truth": "根据民法典第366条至第371条，居住权人有权按照合同约定，对他人的住宅享有占有、使用的用益物权，以满足生活居住的需要。设立居住权，当事人应当采用书面形式订立居住权合同，并应当向登记机构申请居住权登记，居住权自登记时设立。居住权不得转让、继承。居住权期限届满或者居住权人死亡的，居住权消灭。",
+      "difficulty": "medium",
+      "hop_count": 1,
+      "category": "provision_query",
+      "expected_strategy": "provision_first",
+      "key_points": ["居住权", "用益物权", "书面形式", "登记", "不得转让继承"],
+      "source": "民法典第二编物权"
+    },
+    {
+      "id": "prov_019",
+      "question": "民法典关于高空抛物致人损害的责任如何规定？",
+      "ground_truth": "根据民法典第1254条，禁止从建筑物中抛掷物品。从建筑物中抛掷物品或者从建筑物上坠落的物品造成他人损害的，由侵权人依法承担侵权责任；经调查难以确定具体侵权人的，除能够证明自己不是侵权人的外，由可能加害的建筑物使用人给予补偿。可能加害的建筑物使用人补偿后，有权向侵权人追偿。",
+      "difficulty": "medium",
+      "hop_count": 1,
+      "category": "provision_query",
+      "expected_strategy": "provision_first",
+      "key_points": ["禁止抛掷", "侵权责任", "难以确定侵权人", "补偿", "追偿"],
+      "source": "民法典第七编侵权责任"
+    },
+    {
+      "id": "prov_020",
+      "question": "民法典关于格式条款的规定有哪些？",
+      "ground_truth": "根据民法典第496条至第498条，格式条款是当事人为了重复使用而预先拟定，并在订立合同时未与对方协商的条款。采用格式条款订立合同的，提供格式条款的一方应当遵循公平原则确定当事人之间的权利和义务，并采取合理的方式提示对方注意免除或者减轻其责任等与对方有重大利害关系的条款。格式条款无效的情形包括：具有造成对方人身损害或因故意或重大过失造成对方财产损失免责条款的，排除对方主要权利的条款等。",
+      "difficulty": "medium",
+      "hop_count": 2,
+      "category": "provision_query",
+      "expected_strategy": "provision_first",
+      "key_points": ["格式条款", "重复使用", "公平原则", "提示义务", "无效情形"],
+      "source": "民法典第三编合同"
+    },
+    {
+      "id": "prov_021",
+      "question": "民法典中关于民事行为能力的年龄划分标准是什么？",
+      "ground_truth": "根据民法典第17条至第22条：完全民事行为能力人为十八周岁以上的成年人，以及十六周岁以上的未成年人以自己的劳动收入为主要生活来源的；限制民事行为能力人为八周岁以上的未成年人，以及不能完全辨认自己行为的成年人；无民事行为能力人为不满八周岁的未成年人，以及不能辨认自己行为的成年人。",
+      "difficulty": "medium",
+      "hop_count": 2,
+      "category": "provision_query",
+      "expected_strategy": "provision_first",
+      "key_points": ["十八周岁", "十六周岁", "八周岁", "完全民事行为能力", "限制民事行为能力", "无民事行为能力"],
+      "source": "民法典第一编总则"
+    },
+    {
+      "id": "prov_022",
+      "question": "民法典关于离婚冷静期的规定是什么？其立法目的是什么？",
+      "ground_truth": "根据民法典第1077条，自婚姻登记机关收到离婚登记申请之日起三十日内，任何一方不愿意离婚的，可以向婚姻登记机关撤回离婚登记申请。前款规定期限届满后三十日内，双方应当亲自到婚姻登记机关申请发给离婚证；未申请的，视为撤回离婚登记申请。立法目的是为了防止冲动离婚，给予双方冷静思考的时间，维护婚姻家庭稳定。",
+      "difficulty": "medium",
+      "hop_count": 1,
+      "category": "provision_query",
+      "expected_strategy": "provision_first",
+      "key_points": ["三十日", "冷静期", "撤回申请", "防止冲动离婚"],
+      "source": "民法典第五编婚姻家庭"
+    },
+    {
+      "id": "prov_023",
+      "question": "民法典关于物业服务合同的主要规定有哪些？",
+      "ground_truth": "根据民法典第937条至第950条，物业服务合同是物业服务人在物业服务区域内为业主提供建筑物及其附属设施的维修养护、环境卫生和相关秩序的管理维护等物业服务，业主支付物业费的合同。物业服务人应当按照约定和物业的使用性质，妥善维修、养护、清洁、绿化和经营管理物业服务区域内的业主共有部分，维护物业服务区域内的基本秩序。业主应当按照约定向物业服务人支付物业费。",
+      "difficulty": "medium",
+      "hop_count": 2,
+      "category": "provision_query",
+      "expected_strategy": "provision_first",
+      "key_points": ["物业服务", "维修养护", "环境卫生", "物业费", "业主共有部分"],
+      "source": "民法典第三编合同"
+    },
+    {
+      "id": "prov_024",
+      "question": "民法典关于合同解除的法定情形有哪些？",
+      "ground_truth": "根据民法典第563条，有下列情形之一的，当事人可以解除合同：（一）因不可抗力致使不能实现合同目的；（二）在履行期限届满前，当事人一方明确表示或者以自己的行为表明不履行主要债务；（三）当事人一方迟延履行主要债务，经催告后在合理期限内仍未履行；（四）当事人一方迟延履行债务或者有其他违约行为致使不能实现合同目的；（五）法律规定的其他情形。",
+      "difficulty": "medium",
+      "hop_count": 1,
+      "category": "provision_query",
+      "expected_strategy": "provision_first",
+      "key_points": ["不可抗力", "预期违约", "迟延履行", "根本违约", "法定解除"],
+      "source": "民法典第三编合同"
+    },
+    {
+      "id": "prov_025",
+      "question": "民法典关于环境污染和生态破坏责任的规定与传统侵权责任有何不同？",
+      "ground_truth": "根据民法典第1229条至第1235条，环境污染和生态破坏责任适用无过错责任原则，即因污染环境、破坏生态造成他人损害的，侵权人应当承担侵权责任。与传统侵权责任不同，环境侵权实行举证责任倒置，由侵权人就法律规定的不承担责任或者减轻责任的情形及其行为与损害之间不存在因果关系承担举证责任。此外，侵权人还可能承担生态环境修复责任和生态环境损害赔偿责任。",
+      "difficulty": "complex",
+      "hop_count": 3,
+      "category": "provision_query",
+      "expected_strategy": "hybrid",
+      "key_points": ["无过错责任", "举证责任倒置", "因果关系", "生态修复", "损害赔偿"],
+      "source": "民法典第七编侵权责任"
+    },
+    {
+      "id": "prov_026",
+      "question": "民法典关于个人信息处理的合法性基础有哪些？这与隐私权保护有何关联？",
+      "ground_truth": "根据民法典第1035条，处理个人信息的合法性基础包括：征得该自然人或者其监护人同意（但法律、行政法规另有规定的除外）；公开处理信息的规则；明示处理信息的目的、方式和范围；不违反法律、行政法规的规定和双方的约定。与隐私权的关联在于：个人信息中的私密信息适用隐私权保护规定（第1034条第3款），两者既有交叉又有区别，隐私权侧重于消极防御，个人信息权侧重于积极控制。",
+      "difficulty": "complex",
+      "hop_count": 3,
+      "category": "provision_query",
+      "expected_strategy": "hybrid",
+      "key_points": ["合法性基础", "同意", "处理规则", "私密信息", "隐私权与个人信息权区别"],
+      "source": "民法典第1034条、第1035条"
+    },
+    {
+      "id": "prov_027",
+      "question": "民法典关于夫妻共同财产和个人财产的界定标准是什么？在离婚时如何分割？",
+      "ground_truth": "根据民法典第1062条和第1063条，夫妻共同财产包括：工资、奖金、劳务报酬；生产、经营、投资的收益；知识产权的收益；继承或者受赠的财产（遗嘱或赠与合同中确定只归一方的除外）等。夫妻一方个人财产包括：一方的婚前财产；一方因受到人身损害获得的赔偿或补偿；遗嘱或赠与合同中确定只归一方的财产；一方专用的生活用品等。离婚时，夫妻共同财产由双方协议处理；协议不成的，由人民法院根据财产的具体情况，按照照顾子女、女方和无过错方权益的原则判决。",
+      "difficulty": "complex",
+      "hop_count": 3,
+      "category": "provision_query",
+      "expected_strategy": "hybrid",
+      "key_points": ["共同财产", "个人财产", "工资奖金", "婚前财产", "照顾子女女方无过错方"],
+      "source": "民法典第五编婚姻家庭"
+    },
+    {
+      "id": "prov_028",
+      "question": "民法典规定的侵权损害赔偿范围包括哪些？如何计算精神损害赔偿？",
+      "ground_truth": "根据民法典第1179条至第1187条，侵权损害赔偿范围包括：医疗费、护理费、交通费、营养费、住院伙食补助费等为治疗和康复支出的合理费用，以及因误工减少的收入；造成残疾的，还应当赔偿辅助器具费和残疾赔偿金；造成死亡的，还应当赔偿丧葬费和死亡赔偿金。根据第1183条，侵害自然人人身权益造成严重精神损害的，被侵权人有权请求精神损害赔偿。精神损害赔偿的数额应当根据侵权人的过错程度、侵权行为的目的方式后果、受害人的精神损害程度等因素综合确定。",
+      "difficulty": "complex",
+      "hop_count": 3,
+      "category": "provision_query",
+      "expected_strategy": "hybrid",
+      "key_points": ["医疗费", "残疾赔偿金", "死亡赔偿金", "精神损害赔偿", "综合考量因素"],
+      "source": "民法典第七编侵权责任"
+    },
+    {
+      "id": "prov_029",
+      "question": "民法典关于建设工程施工合同的主要规定有哪些？发包人和承包人各有什么权利义务？",
+      "ground_truth": "根据民法典第788条至第808条，建设工程施工合同是承包人进行工程建设，发包人支付价款的合同。发包人的主要义务包括：提供必要条件、按约定支付价款；发包人可以与总承包人订立合同，也可以分别与勘察、设计、施工承包人订立合同。承包人的主要义务包括：按约定进行施工建设、确保工程质量；承包人不得将建设工程转包或违法分包。工程价款的支付以工程验收合格为条件，承包人对建设工程享有优先受偿权。",
+      "difficulty": "complex",
+      "hop_count": 3,
+      "category": "provision_query",
+      "expected_strategy": "hybrid",
+      "key_points": ["建设工程合同", "发包人", "承包人", "转包分包禁止", "优先受偿权"],
+      "source": "民法典第三编合同"
+    },
+    {
+      "id": "prov_030",
+      "question": "民法典关于共同共有和按份共有的规定有何区别？共有人之间如何处分共有财产？",
+      "ground_truth": "根据民法典第297条至第310条，按份共有人按照其份额对共有的不动产或动产享有所有权；共同共有人对共有的不动产或动产共同享有所有权。处分共有财产时：按份共有人可以转让其享有的共有不动产或动产份额，其他共有人在同等条件下享有优先购买的权利；处分共同共有的不动产或动产应当经全体共同共有人同意（但共有人之间另有约定的除外）。共有人对共有物的管理费用以及其他负担，有约定的按约定；没有约定的，按份共有人按份额负担，共同共有人共同负担。",
+      "difficulty": "complex",
+      "hop_count": 3,
+      "category": "provision_query",
+      "expected_strategy": "hybrid",
+      "key_points": ["按份共有", "共同共有", "份额转让", "优先购买权", "全体同意", "费用负担"],
+      "source": "民法典第二编物权"
+    }
+  ]
+}

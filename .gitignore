@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.coverage
+htmlcov/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+
+# Secrets / local config
+api_keys.json
+.env
+.env.*
+
+# Runtime state
+memory/*.db
+memory/*.db-*
+memory/MEMORY.md
+
+# Generated outputs
+evaluation/demo_output/
+evaluation/results/
+evaluation/reports/
+evaluation/**/__pycache__/
+*.log
+
+# Local assistant metadata
+.claude/
+
+# Local legal corpus: verify provenance and privacy before sharing
+data/

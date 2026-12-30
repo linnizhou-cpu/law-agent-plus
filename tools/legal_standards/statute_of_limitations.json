@@ -1,0 +1,172 @@
+{
+  "version": "1.0.0",
+  "last_updated": "2025-03-18",
+  "data_source": "中华人民共和国民法典",
+  "disclaimer": "本数据仅供参考，具体时效以最新法律法规为准",
+
+  "statute_of_limitations": {
+    "general": {
+      "name": "普通诉讼时效",
+      "period_years": 3,
+      "legal_basis": "民法典第188条",
+      "description": "向人民法院请求保护民事权利的诉讼时效期间为三年",
+      "start_rule": "自权利人知道或者应当知道权利受到损害以及义务人之日起计算",
+      "max_period_years": 20,
+      "max_basis": "自权利受到损害之日起超过二十年的，人民法院不予保护"
+    },
+
+    "special_types": [
+      {
+        "type": "合同纠纷",
+        "period_years": 3,
+        "legal_basis": "民法典第188条",
+        "keywords": ["合同", "违约", "买卖", "租赁", "借款"],
+        "start_event": "违约行为发生之日或知道违约之日"
+      },
+      {
+        "type": "侵权纠纷",
+        "period_years": 3,
+        "legal_basis": "民法典第188条",
+        "keywords": ["侵权", "损害赔偿", "人身损害", "财产损害"],
+        "start_event": "知道或应当知道权益被侵害之日"
+      },
+      {
+        "type": "劳动争议",
+        "period_years": 1,
+        "legal_basis": "劳动争议调解仲裁法第27条",
+        "keywords": ["工资", "解雇", "劳动合同", "社保", "加班费"],
+        "start_event": "劳动争议发生之日",
+        "note": "劳动关系存续期间因拖欠劳动报酬发生争议的，不受一年限制"
+      },
+      {
+        "type": "交通事故",
+        "period_years": 3,
+        "legal_basis": "民法典第188条",
+        "keywords": ["交通事故", "车祸", "碰撞"],
+        "start_event": "事故发生之日或知道损害之日",
+        "note": "人身损害赔偿需在一年内主张"
+      },
+      {
+        "type": "医疗纠纷",
+        "period_years": 3,
+        "legal_basis": "民法典第188条",
+        "keywords": ["医疗事故", "医疗损害", "诊疗"],
+        "start_event": "知道或应当知道损害之日"
+      },
+      {
+        "type": "环境污染",
+        "period_years": 3,
+        "legal_basis": "民法典第188条",
+        "keywords": ["污染", "排放", "环境损害"],
+        "start_event": "知道或应当知道损害之日"
+      },
+      {
+        "type": "产品质量",
+        "period_years": 2,
+        "legal_basis": "产品质量法第45条",
+        "keywords": ["产品缺陷", "质量问题", "商品瑕疵"],
+        "start_event": "知道或应当知道权益受损之日",
+        "note": "缺陷产品交付最初消费者满十年丧失赔偿请求权"
+      },
+      {
+        "type": "保险理赔",
+        "period_years": 2,
+        "legal_basis": "保险法第26条",
+        "keywords": ["保险", "理赔", "保险金"],
+        "start_event": "知道保险事故发生之日",
+        "note": "人寿保险的时效为5年"
+      },
+      {
+        "type": "海事请求",
+        "period_years": 2,
+        "legal_basis": "海商法第265条",
+        "keywords": ["海运", "船舶", "港口", "货物"],
+        "start_event": "请求权发生之日"
+      },
+      {
+        "type": "国际货物买卖",
+        "period_years": 4,
+        "legal_basis": "民法典第594条",
+        "keywords": ["国际贸易", "进出口", "跨境"],
+        "start_event": "知道或应当知道权利被侵害之日"
+      },
+      {
+        "type": "建设工程",
+        "period_years": 3,
+        "legal_basis": "民法典第188条",
+        "keywords": ["工程款", "建设", "施工", "装修"],
+        "start_event": "工程竣工或合同约定付款之日"
+      },
+      {
+        "type": "票据权利",
+        "period_years": 2,
+        "legal_basis": "票据法第17条",
+        "keywords": ["汇票", "本票", "支票", "票据"],
+        "start_event": "票据到期日",
+        "note": "持票人对前手的追索权为6个月"
+      }
+    ],
+
+    "suspension_rules": [
+      {
+        "condition": "不可抗力",
+        "legal_basis": "民法典第194条",
+        "description": "因不可抗力导致不能行使请求权的，诉讼时效中止",
+        "resume_rule": "自中止时效的原因消除之日起满六个月，诉讼时效期间届满"
+      },
+      {
+        "condition": "继承开始后未确定继承人",
+        "legal_basis": "民法典第194条",
+        "description": "继承开始后未确定继承人或者遗产管理人"
+      },
+      {
+        "condition": "权利人被控制",
+        "legal_basis": "民法典第194条",
+        "description": "权利人被义务人或者其他人控制"
+      },
+      {
+        "condition": "其他障碍",
+        "legal_basis": "民法典第194条",
+        "description": "其他导致权利人不能行使请求权的障碍"
+      }
+    ],
+
+    "interruption_rules": [
+      {
+        "action": "提起诉讼",
+        "legal_basis": "民法典第195条",
+        "description": "权利人向人民法院提起诉讼",
+        "effect": "诉讼时效重新计算"
+      },
+      {
+        "action": "申请仲裁",
+        "legal_basis": "民法典第195条",
+        "description": "权利人申请仲裁"
+      },
+      {
+        "action": "权利人主张权利",
+        "legal_basis": "民法典第195条",
+        "description": "权利人向义务人提出履行请求"
+      },
+      {
+        "action": "义务人同意履行",
+        "legal_basis": "民法典第195条",
+        "description": "义务人同意履行义务"
+      }
+    ],
+
+    "special_periods": {
+      "short_term": {
+        "name": "短期时效",
+        "period_years": 1,
+        "applicable_types": ["劳动争议"],
+        "note": "特定类型纠纷适用更短期限"
+      },
+      "long_term": {
+        "name": "长期时效",
+        "period_years": 20,
+        "description": "最长权利保护期限，不可中止中断"
+      }
+    }
+  }
+}

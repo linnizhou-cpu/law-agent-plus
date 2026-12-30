@@ -1,0 +1,292 @@
+{
+  "version": "1.0.0",
+  "last_updated": "2025-03-18",
+  "data_source": "最高人民法院司法解释及各地标准",
+  "disclaimer": "本数据仅供参考，实际赔偿金额以法院判决为准",
+
+  "damages_standards": {
+    "personal_injury": {
+      "name": "人身损害赔偿",
+      "legal_basis": "民法典、最高人民法院关于审理人身损害赔偿案件适用法律若干问题的解释",
+      "items": [
+        {
+          "name": "医疗费",
+          "calculation_method": "实际发生",
+          "description": "按照医院对当事人的创伤治疗所必须的费用计算",
+          "required_evidence": ["医疗费收据", "病历", "诊断证明"],
+          "formula": "sum(medical_expenses)"
+        },
+        {
+          "name": "误工费",
+          "calculation_method": "收入×误工时间",
+          "description": "当事人有固定收入的，按照本人因误工减少的固定收入计算",
+          "formula": {
+            "fixed_income": "月收入 ÷ 21.75 × 误工天数",
+            "no_fixed_income": "行业平均工资 × 误工天数",
+            "default_standard": "当地上年度职工平均工资"
+          },
+          "required_evidence": ["收入证明", "误工证明", "单位营业执照"]
+        },
+        {
+          "name": "护理费",
+          "calculation_method": "护理人收入×护理天数",
+          "description": "根据护理人员的收入状况和护理人数、护理期限确定",
+          "formula": {
+            "family_care": "护理人日工资 × 护理天数",
+            "professional_care": "当地护工工资标准 × 护理天数"
+          },
+          "default_daily_rate": {
+            "beijing": 260,
+            "shanghai": 250,
+            "guangzhou": 220,
+            "shenzhen": 230,
+            "hangzhou": 200,
+            "default": 150
+          }
+        },
+        {
+          "name": "交通费",
+          "calculation_method": "实际发生",
+          "description": "按照当事人实际必需的费用计算",
+          "required_evidence": ["交通费票据"],
+          "max_percentage_of_medical": 0.1
+        },
+        {
+          "name": "住院伙食补助费",
+          "calculation_method": "日标准×住院天数",
+          "formula": "日补助标准 × 住院天数",
+          "daily_standards": {
+            "beijing": 100,
+            "shanghai": 100,
+            "guangzhou": 100,
+            "shenzhen": 100,
+            "default": 50
+          }
+        },
+        {
+          "name": "营养费",
+          "calculation_method": "日标准×营养期",
+          "formula": "日营养标准 × 营养期天数",
+          "daily_standards": {
+            "beijing": 50,
+            "shanghai": 40,
+            "default": 30
+          },
+          "note": "需医嘱或鉴定意见"
+        },
+        {
+          "name": "残疾赔偿金",
+          "calculation_method": "基数×年限×系数",
+          "formula": "上年度城镇居民人均可支配收入 × 20年 × 伤残系数",
+          "disability_coefficients": {
+            "一级": 1.0,
+            "二级": 0.9,
+            "三级": 0.8,
+            "四级": 0.7,
+            "五级": 0.6,
+            "六级": 0.5,
+            "七级": 0.4,
+            "八级": 0.3,
+            "九级": 0.2,
+            "十级": 0.1
+          },
+          "age_adjustment": {
+            "over_60": "每增加1岁减少1年",
+            "over_75": "按5年计算"
+          },
+          "note": "2022年起城乡统一按城镇标准计算"
+        },
+        {
+          "name": "死亡赔偿金",
+          "calculation_method": "基数×年限",
+          "formula": "上年度城镇居民人均可支配收入 × 20年",
+          "age_adjustment": {
+            "over_60": "每增加1岁减少1年",
+            "over_75": "按5年计算"
+          }
+        },
+        {
+          "name": "被扶养人生活费",
+          "calculation_method": "基数×年限÷扶养人数",
+          "formula": "上年度城镇居民人均消费支出 × 扶养年限 ÷ 扶养人数 × 伤残系数",
+          "note": "计入残疾赔偿金或死亡赔偿金"
+        },
+        {
+          "name": "精神损害抚慰金",
+          "calculation_method": "酌情确定",
+          "range": {
+            "general": "5000-50000",
+            "serious": "50000-100000",
+            "death": "50000-100000"
+          },
+          "factors": ["侵权情节", "损害后果", "当地生活水平", "侵权人经济状况"],
+          "note": "需造成严重精神损害"
+        }
+      ]
+    },
+
+    "traffic_accident": {
+      "name": "交通事故赔偿",
+      "legal_basis": "道路交通安全法、民法典、相关司法解释",
+      "special_rules": {
+        "liability_ratio": {
+          "full_responsibility": 1.0,
+          "primary_responsibility": 0.7,
+          "equal_responsibility": 0.5,
+          "secondary_responsibility": 0.3,
+          "no_responsibility": 0.0
+        },
+        "insurance_coverage": {
+          "compulsory_insurance_limit": {
+            "death_injury": 180000,
+            "medical": 18000,
+            "property": 2000
+          }
+        }
+      },
+      "items": ["参照人身损害赔偿标准"]
+    },
+
+    "labor_dispute": {
+      "name": "劳动争议赔偿",
+      "legal_basis": "劳动合同法、劳动法、劳动合同法实施条例",
+      "items": [
+        {
+          "name": "经济补偿金",
+          "calculation_method": "工龄×月工资",
+          "formula": "工作年限 × 离职前12个月平均工资",
+          "rules": [
+            "每满1年支付1个月工资",
+            "6个月以上不满1年按1年计算",
+            "不满6个月支付半个月工资",
+            "高收入者(月工资>当地平均工资3倍)按3倍计算，最高12年"
+          ]
+        },
+        {
+          "name": "违法解除赔偿金",
+          "calculation_method": "经济补偿金×2",
+          "formula": "经济补偿金 × 2",
+          "legal_basis": "劳动合同法第87条"
+        },
+        {
+          "name": "未签合同双倍工资",
+          "calculation_method": "月工资×11",
+          "formula": "月工资 × 11个月",
+          "conditions": "入职超过一个月不满一年未签订书面劳动合同",
+          "max_months": 11
+        },
+        {
+          "name": "加班费",
+          "calculation_method": "时薪×倍数×小时数",
+          "formula": {
+            "workday_overtime": "时薪 × 1.5 × 加班小时",
+            "weekend_overtime": "时薪 × 2.0 × 加班小时",
+            "holiday_overtime": "时薪 × 3.0 × 加班小时"
+          },
+          "hourly_rate_formula": "月工资 ÷ 21.75 ÷ 8"
+        },
+        {
+          "name": "未休年休假工资",
+          "calculation_method": "日工资×300%×天数",
+          "formula": "日工资 × 300% × 未休天数",
+          "note": "已包含正常工作期间支付的100%工资"
+        }
+      ]
+    },
+
+    "contract_breach": {
+      "name": "合同违约赔偿",
+      "legal_basis": "民法典合同编",
+      "items": [
+        {
+          "name": "违约金",
+          "calculation_method": "约定或法定",
+          "description": "当事人可以约定违约金，也可以约定因违约产生的损失赔偿额的计算方法",
+          "rules": [
+            "约定的违约金低于造成的损失的，可以请求增加",
+            "约定的违约金过分高于造成的损失的，可以请求适当减少",
+            "一般不超过造成损失的30%为参考"
+          ],
+          "default_rate": "中国人民银行授权全国银行间同业拆借中心公布的贷款市场报价利率(LPR)"
+        },
+        {
+          "name": "实际损失",
+          "calculation_method": "实际发生",
+          "types": ["直接损失", "可得利益损失"],
+          "rules": [
+            "损失不得超过订立合同时预见到或应当预见到的损失",
+            "受害人应当采取适当措施防止损失扩大"
+          ]
+        },
+        {
+          "name": "定金",
+          "calculation_method": "定金规则",
+          "rules": [
+            "给付定金方违约，无权请求返还定金",
+            "收受定金方违约，双倍返还定金",
+            "定金数额不得超过主合同标的额的20%"
+          ],
+          "note": "违约金与定金不能同时适用"
+        }
+      ]
+    },
+
+    "consumer_protection": {
+      "name": "消费者权益保护赔偿",
+      "legal_basis": "消费者权益保护法",
+      "items": [
+        {
+          "name": "惩罚性赔偿",
+          "calculation_method": "价款×3",
+          "formula": "商品/服务价款 × 3",
+          "condition": "经营者提供商品或服务有欺诈行为",
+          "min_amount": 500
+        },
+        {
+          "name": "食品药品惩罚性赔偿",
+          "calculation_method": "价款×10或损失×3",
+          "formula": "价款 × 10 或 损失 × 3",
+          "legal_basis": "食品安全法、药品管理法",
+          "min_amount": 1000
+        }
+      ]
+    }
+  },
+
+  "regional_standards": {
+    "note": "以下为2024年度参考数据，每年更新",
+    "per_capita_disposable_income": {
+      "beijing": 81752,
+      "shanghai": 84034,
+      "guangzhou": 75000,
+      "shenzhen": 78000,
+      "hangzhou": 72000,
+      "nanjing": 68000,
+      "chengdu": 52000,
+      "wuhan": 55000,
+      "national_average": 52000
+    },
+    "per_capita_consumption": {
+      "beijing": 49000,
+      "shanghai": 51000,
+      "guangzhou": 45000,
+      "shenzhen": 47000,
+      "national_average": 32000
+    },
+    "average_wage": {
+      "beijing": 13000,
+      "shanghai": 13500,
+      "guangzhou": 11000,
+      "shenzhen": 12000,
+      "hangzhou": 10500,
+      "national_average": 9500
+    }
+  },
+
+  "calculation_principles": [
+    "填平原则：赔偿以填补损失为目的，不使受害人获利",
+    "可预见原则：损失不得超过违约方订立合同时预见的损失",
+    "减损原则：受害人应采取措施防止损失扩大",
+    "过失相抵：受害人有过失的，可以减轻赔偿"
+  ]
+}
