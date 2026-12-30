@@ -358,7 +358,8 @@ class TestIntegration(unittest.TestCase):
         # 场景：2023年的交通事故，主责，有伤残
         limitation_result = limitation_calc.calculate(
             case_type="交通事故",
-            damage_date="2023-06-15"
+            damage_date="2023-06-15",
+            reference_date="2024-06-15"
         )
 
         damages_result = damages_calc.calculate_traffic_accident(
