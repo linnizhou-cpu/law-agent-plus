@@ -27,6 +27,10 @@ class AgenticCaseGraphState(TypedDict, total=False):
     query: str
     case_description: str
     case_type: str
+    require_research: bool
+    as_of: str
+    case_id: str
+    references: List[Dict[str, str]]
     case_elements: Dict[str, Any]
     legal_issues: List[str]
     case_file: Dict[str, Any]
@@ -54,7 +58,7 @@ class AgenticCaseGraph:
     """
     任务规划驱动的案件研判图
 
-    case_builder -> case_planner -> tool_executor -> case_verifier -> END
+    case_builder -> case_planner -> tool_executor -> citation_verifier -> case_verifier -> END
     """
 
     def __init__(
@@ -63,6 +67,8 @@ class AgenticCaseGraph:
         retrieval_agent=None,
         research_coordinator=None,
     ):
+        self.require_research = any(x is not None for x in (retrieval_agent, research_coordinator, legal_research_agent))
+        self.as_of = getattr(legal_research_agent, "as_of", None)
         self.case_planner = CasePlannerAgent()
         self.tool_executor = CaseToolExecutorAgent(
             legal_research_agent=legal_research_agent,
@@ -90,6 +96,9 @@ class AgenticCaseGraph:
         return workflow.compile()
 
     def _case_builder_node(self, state: AgenticCaseGraphState) -> AgenticCaseGraphState:
+        if self.as_of and state.get("as_of") and self.as_of != state["as_of"]:
+            raise ValueError("检索日期和核验日期不一致")
+        state = {**state, "require_research": self.require_research, "as_of": state.get("as_of") or self.as_of}
         case_description = state.get("case_description") or state.get("query", "")
         case_file = build_case_file(
             case_description=case_description,
@@ -116,9 +125,11 @@ class AgenticCaseGraph:
         case_type: str = "",
         case_elements: Optional[Dict[str, Any]] = None,
         legal_issues: Optional[List[str]] = None,
+        as_of: Optional[str] = None,
     ) -> Dict[str, Any]:
         initial_state: AgenticCaseGraphState = {
             "query": case_description,
+            "as_of": as_of,
             "case_description": case_description,
             "case_type": case_type,
             "case_elements": case_elements or {},

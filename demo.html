@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>衡研 · 案件研判工作台</title>
+<style>
+:root{--navy:#132e3a;--teal:#086a61;--muted:#607279;--line:#dae3e3;--paper:#fff;--mist:#edf5f3;--amber:#915419}
+*{box-sizing:border-box}body{margin:0;background:#f1f4f4;color:var(--navy);font:14px/1.65 "Segoe UI","Microsoft YaHei",sans-serif}
+header{background:var(--navy);color:white}header>div,main{width:min(1380px,94%);margin:auto}
+header>div,.row,nav,.tabs,.line,.actions{display:flex;align-items:center;gap:12px}.spread,header>div{justify-content:space-between}
+header>div{height:70px}header strong{font-size:21px;letter-spacing:3px}header small{font:13px Georgia;letter-spacing:1.6px;color:#bbd2d6}svg{display:block}
+#mode{font-size:13px;color:#d3e9e6}#mode:before{content:"";display:inline-block;background:#7ad1bb;width:7px;height:7px;border-radius:50%;margin-right:8px}
+main{padding:26px 0}h1,h2,h3,p{margin:0}h1{font:600 27px/1.45 "Songti SC",SimSun,serif;letter-spacing:1px}h2{font-size:17px}h3{font-size:15px}
+.sub,small,footer{color:var(--muted);font-size:12px}.heading{margin-bottom:20px}.heading .sub{margin-top:4px;font-size:13px}
+.grid{display:grid;grid-template-columns:minmax(330px,32%) minmax(0,1fr);align-items:start;gap:20px}
+section,article{background:white;border:1px solid var(--line);border-radius:13px;box-shadow:0 3px 9px #234c5a04;min-width:0}
+section{padding:22px}article{overflow:hidden}
+button,input,textarea,select{font:inherit;color:inherit;border:1px solid #cddada;background:white;border-radius:7px;min-width:0;padding:8px 11px}
+button,summary,select{cursor:pointer}button{font-weight:500;transition:background .15s}button:hover:not(:disabled){background:var(--mist);color:var(--teal)}button:disabled{opacity:.55;cursor:default}
+input,select,textarea{width:100%;display:block}textarea{resize:vertical;line-height:1.8}textarea:read-only{background:#f7f9f9}
+:focus-visible{outline:2px solid #329586;outline-offset:2px}
+label{display:block;font-size:13px;font-weight:600;margin:15px 0 6px}label small{font-weight:400;margin-left:7px}
+nav{margin:14px 0 3px;gap:6px}nav button{font-size:13px;flex:1;padding:7px 3px}
+nav .selected,.tag{background:var(--mist);border-color:#acd1cc;color:var(--teal)}
+.fields{display:grid;grid-template-columns:1fr 1.2fr;gap:12px}.fields>*{min-width:0}
+details{margin-top:14px}summary{color:var(--teal);font-size:13px;font-weight:500}details input,details textarea{margin-top:8px}
+.primary{background:var(--teal);color:white;border:0;width:100%;padding:12px;margin-top:18px;font-weight:600;letter-spacing:1px}
+.primary:hover:not(:disabled){background:#085950;color:white}.link{color:var(--teal);border:0;padding:3px 5px;font-size:13px}
+#progress{font-size:12px;color:var(--muted);margin-top:10px;text-align:center}
+.tabs{border-bottom:1px solid var(--line);padding:0 25px;gap:28px;overflow:auto}
+.tabs button{padding:17px 0 14px;white-space:nowrap;border:0;background:none;border-radius:0;border-bottom:3px solid transparent;color:var(--muted)}
+.tabs button.selected{border-color:var(--teal);color:var(--teal);font-weight:700}
+#out{padding:23px 26px;min-height:355px;overflow-wrap:anywhere}
+.hero{background:#e9f3f1;position:relative;border-radius:9px;padding:18px 21px;margin-bottom:20px}
+.hero h2{font-size:20px;margin:3px 0 12px}.tag{display:inline-block;font-size:12px;white-space:nowrap;padding:2px 8px;border-radius:5px}
+.warn{color:var(--amber);background:#fff1db}.metrics{display:grid;grid-template-columns:repeat(3,1fr);margin:13px 0 0}
+.metric{padding:0 0 0 22px;border-left:1px solid #c7dad7}.metric:first-child{padding:0;border:none}.metric b{font-size:25px;line-height:1.2;font-family:Georgia,serif;margin-right:8px;font-weight:500}
+.block{margin:16px 0 0;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.block h3{background:#f6f8f9;padding:12px 16px}.line{padding:11px 16px;border-top:1px solid #e8eeee;justify-content:space-between;align-items:baseline}.line>div{flex:1}
+.item{padding:12px 0;border-bottom:1px solid #e7eeee}.item:last-child{border:0}.item p{margin-top:4px}
+a{color:var(--teal);text-underline-offset:3px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;line-height:1.95}
+#review{background:#f9fbfb;border-top:1px solid var(--line);padding:16px 26px}#review select{width:auto;padding:5px 10px;font-size:13px}
+#review textarea{margin:10px 0;font-size:13px}.actions{flex-wrap:wrap;gap:8px}.actions button{font-size:13px}footer{text-align:center;padding:20px 0 0}
+[hidden]{display:none!important}
+@media(max-width:880px){.grid{grid-template-columns:1fr}.heading{align-items:flex-start;flex-direction:column}.tabs{justify-content:space-between;gap:12px}.tabs,#out,#review,section{padding-left:15px;padding-right:15px}main{padding-top:16px}header small{display:none}.metric{padding-left:10px}.metric b{display:block}.line{padding:9px}.hero{padding:14px}.heading .sub{font-size:12px}.row{flex-wrap:wrap}h1{font-size:23px}}
+</style></head>
+<body>
+<header><div><div class="row"><svg width="35" height="36" viewBox="0 0 36 36" fill="none" stroke="#abe3d9" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M18 4v26M10 31h16M4 11l14-4 14 4M8 10 3 21h10L8 10m20 0-5 11h10l-5-11M3 21q5 8 10 0m10 0q5 8 10 0"/><circle cx="18" cy="7" r="2.4" fill="#132e3a"/></svg><strong>衡研</strong><small>LAW AGENT PLUS</small></div><div id="mode">本地研判</div></div></header>
+<main>
+<div class="row spread heading"><div><h1>案件研判工作台</h1><p class="sub">从当事人陈述出发，逐项核对请求、证据和法律依据。</p></div>
+<div class="actions"><button id="load">载入案情</button><input id="file" type="file" accept=".json" hidden><button id="save" disabled>保存案件 JSON ↓</button><button id="doc" disabled>导出草稿 ↓</button></div></div>
+<div class="grid">
+<section>
+<div class="row spread"><h2>案件材料</h2><button class="link" id="reset">清空</button></div>
+<nav id="samples" aria-label="示例案件"></nav>
+<form id="form">
+<div class="fields"><div><label for="kind">案件类型</label><select id="kind"><option>合同纠纷</option><option>劳动争议</option><option>工伤</option><option>其他</option></select></div><div><label for="date">法规筛选日期</label><input id="date" type="date" required></div></div>
+<label for="facts">案情陈述<small>请先自行脱敏</small></label><textarea id="facts" rows="5" minlength="4" maxlength="5000" placeholder="请说明当事人、关键事件和希望解决的问题。" required></textarea>
+<label for="evidence">已有材料<small>每行填写一项名称</small></label><textarea rows="3" id="evidence" placeholder="如合同、催告函"></textarea>
+<details id="extra"><summary>核对指定法条与引文</summary><input id="ref" aria-label="法名与条号" placeholder="例如 民法典第577条" maxlength="160"><textarea id="quote" rows="2" aria-label="待核引文" placeholder="可选，需另接本地原文库" maxlength="600"></textarea></details>
+<button class="primary" id="run">开始研判　→</button>
+<div id="progress" role="status">正在初始化…</div></form>
+</section>
+<article><div class="tabs" id="tabs"></div><div id="out" aria-live="polite"></div>
+<div id="review" hidden><div class="row spread"><h3>人工复核</h3><select id="status" aria-label="复核进度"><option>待复核</option><option>需补充</option><option>已阅</option></select></div>
+<textarea rows="2" id="note" placeholder="记录需要查证的事实、依据或下一步行动…" aria-label="复核笔记" maxlength="1500"></textarea>
+<small>复核笔记随 JSON 导出。标记已阅不会改变引用核验结果。</small></div>
+</article></div>
+<footer>教学与项目演示 · 系统仅匹配材料名称，无法确认事实、证据效力或法律适用。请勿输入真实敏感信息。</footer></main>
+<script>
+"use strict";
+const replay = [{"schema":1,"case_id":"example-1","input":{"case_description":"业主与装修公司签订合同，已支付预付款8万元。公司施工两周后停工，超过约定工期两个月。业主多次电话催促未果，希望解除合同并赔偿另行施工的损失。","case_type":"合同纠纷","as_of":"2025-03-12","evidence":["装修合同","银行转账记录","现场照片"],"references":[]},"facts":["业主与装修公司签订合同，已支付预付款8万元","公司施工两周后停工，超过约定工期两个月","业主多次电话催促未果，希望解除合同并赔偿另行施工的损失"],"claims":[{"claim_type":"违约损害赔偿","elements":[{"name":"存在合同义务","materials":["装修合同"],"need":[],"status":"satisfied"},{"name":"对方存在违约行为","materials":["现场照片"],"need":[],"status":"satisfied"},{"name":"损失或违约金依据可证明","materials":[],"need":["损失清单","违约金条款","补救费用发票","维修结算单"],"status":"partial"}]},{"claim_type":"解除合同","elements":[{"name":"存在有效合同关系","materials":["装修合同"],"need":[],"status":"satisfied"},{"name":"对方存在根本违约或法定解除事由","materials":["现场照片"],"need":[],"status":"satisfied"},{"name":"解除通知或催告基础","materials":[],"need":["催告函","解除通知","送达凭证","律师函"],"status":"missing"}]}],"gaps":[{"claim_id":"claim_1","claim_type":"违约损害赔偿","element_id":"element_1_3","element_name":"损失或违约金依据可证明","status":"partial","required_evidence":["损失清单","违约金条款","补救费用发票","维修结算单"],"current_supporting_evidence":[],"risk":"已有事实线索但证据不足，需要补强后再形成较确定结论。","severity":"medium"},{"claim_id":"claim_2","claim_type":"解除合同","element_id":"element_2_3","element_name":"解除通知或催告基础","status":"missing","required_evidence":["催告函","解除通知","送达凭证","律师函"],"current_supporting_evidence":[],"risk":"关键构成要件缺少事实或证据支撑，直接影响该请求能否成立。","severity":"high"}],"tasks":[{"task_id":"task_claim_analysis","task_type":"claim_analysis","tool_name":"ClaimElementAgent","reason":"识别请求权基础并逐项分析构成要件。","priority":1,"depends_on":[],"status":"completed"},{"task_id":"task_legal_research","task_type":"legal_research","tool_name":"CaseLegalResearchAgent","reason":"需要检索或整理法律依据、类案和风险提示。","priority":2,"depends_on":["task_claim_analysis"],"status":"completed"},{"task_id":"task_damages_estimate","task_type":"damages_estimate","tool_name":"DamagesCalculator","reason":"案情包含赔偿、工资、违约金或付款损失，需要估算金额口径。","priority":4,"depends_on":["task_claim_analysis"],"status":"pending"},{"task_id":"task_evidence_gap","task_type":"evidence_gap","tool_name":"EvidenceGapAgent","reason":"基于请求权要件结果识别缺失证据和补证建议。","priority":5,"depends_on":["task_claim_analysis"],"status":"completed"}],"citations":{"mode":"retrieval","trusted_mode":true,"as_of":"2025-03-12","total_citations":5,"verified_citations":5,"unverified_citations":0,"citation_precision":1.0,"items":[{"claim_id":"claim_1","claim_type":"违约损害赔偿","citation":"民法典第577条","verified":true,"message":"法名与条号匹配，仍需核对原文与适用条件。","source_title":"民法典第577条","source_id":"民法典第577条@2021-01-01","quote_checked":false},{"claim_id":"claim_1","claim_type":"违约损害赔偿","citation":"民法典第584条","verified":true,"message":"法名与条号匹配，仍需核对原文与适用条件。","source_title":"民法典第584条","source_id":"民法典第584条@2021-01-01","quote_checked":false},{"claim_id":"claim_1","claim_type":"违约损害赔偿","citation":"民法典第585条","verified":true,"message":"法名与条号匹配，仍需核对原文与适用条件。","source_title":"民法典第585条","source_id":"民法典第585条@2021-01-01","quote_checked":false},{"claim_id":"claim_2","claim_type":"解除合同","citation":"民法典第563条","verified":true,"message":"法名与条号匹配，仍需核对原文与适用条件。","source_title":"民法典第563条","source_id":"民法典第563条@2021-01-01","quote_checked":false},{"claim_id":"claim_2","claim_type":"解除合同","citation":"民法典第566条","verified":true,"message":"法名与条号匹配，仍需核对原文与适用条件。","source_title":"民法典第566条","source_id":"民法典第566条@2021-01-01","quote_checked":false}],"unverified_items":[],"unsupported_claims":[],"needs_human_review":true,"summary":"匹配 5/5 条引用。匹配数量不代表法律正确率。"},"research":{"mode":"retrieval","success":true,"documents":[{"node_id":"民法典第585条@2021-01-01","doc_type":"provision","text":"违约金的约定和调整，核实合同条款及实际损失。","metadata":{"law":"民法典","article_number":585,"title":"民法典第585条","effective_from":"2021-01-01","effective_to":"","source":"https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_60fb3863b7364b759123a42d1df568ca.html","kind":"topic","headings":[],"paragraphs":[],"related":["民法典第584条"]},"score":0.13974603174603176,"trace":{"bm25":8.6431,"dense":0.4965,"via":["民法典第577条","民法典第584条"],"rerank":null}},{"node_id":"民法典第584条@2021-01-01","doc_type":"provision","text":"违约损失范围，核对损失清单、因果关系和可预见性。","metadata":{"law":"民法典","article_number":584,"title":"民法典第584条","effective_from":"2021-01-01","effective_to":"","source":"https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_60fb3863b7364b759123a42d1df568ca.html","kind":"topic","headings":[],"paragraphs":[],"related":["民法典第585条"]},"score":0.13876923076923078,"trace":{"bm25":7.148,"dense":0.4503,"via":["民法典第577条","民法典第585条"],"rerank":null}},{"node_id":"民法典第577条@2021-01-01","doc_type":"provision","text":"违约责任，核对约定义务、实际履行及损害赔偿请求。","metadata":{"law":"民法典","article_number":577,"title":"民法典第577条","effective_from":"2021-01-01","effective_to":"","source":"https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_60fb3863b7364b759123a42d1df568ca.html","kind":"topic","headings":[],"paragraphs":[],"related":["民法典第584条","民法典第585条"]},"score":0.13625806451612904,"trace":{"bm25":8.6492,"dense":0.5202,"via":["民法典第566条"],"rerank":null}},{"node_id":"民法典第566条@2021-01-01","doc_type":"provision","text":"合同解除后的处理，核对已履行部分、返还和损失。","metadata":{"law":"民法典","article_number":566,"title":"民法典第566条","effective_from":"2021-01-01","effective_to":"","source":"https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_60fb3863b7364b759123a42d1df568ca.html","kind":"topic","headings":[],"paragraphs":[],"related":["民法典第577条"]},"score":0.13525,"trace":{"bm25":7.8628,"dense":0.4647,"via":["民法典第563条"],"rerank":null}},{"node_id":"民法典第563条@2021-01-01","doc_type":"provision","text":"法定解除合同，核对迟延履行、催告记录和合同目的。","metadata":{"law":"民法典","article_number":563,"title":"民法典第563条","effective_from":"2021-01-01","effective_to":"","source":"https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_60fb3863b7364b759123a42d1df568ca.html","kind":"topic","headings":[],"paragraphs":[],"related":["民法典第565条","民法典第566条"]},"score":0.13278688524590165,"trace":{"bm25":8.6783,"dense":0.5331,"via":[],"rerank":null}},{"node_id":"民法典第565条@2021-01-01","doc_type":"provision","text":"解除通知的送达及异议，核实通知方式和时间。","metadata":{"law":"民法典","article_number":565,"title":"民法典第565条","effective_from":"2021-01-01","effective_to":"","source":"https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_60fb3863b7364b759123a42d1df568ca.html","kind":"topic","headings":[],"paragraphs":[],"related":["民法典第566条"]},"score":0.03430303030303031,"trace":{"bm25":3.6398,"dense":0.2607,"via":["民法典第563条"],"rerank":null}}],"retries":[],"history":[],"requested":["民法典第577条","民法典第584条","民法典第585条","民法典第563条","民法典第566条"],"engine":"BM25 + LSA + RRF"},"review":{"priority":"优先复核","reasons":["部分要件缺少事实或证据线索","计算条件不足，已暂停相应任务","条号匹配仍需核对条文和适用条件"],"status":"待复核"},"questions":["关于“解除合同 - 解除通知或催告基础”，是否可以补充或确认：催告函、解除通知、送达凭证？","请核对合同价款、实际损失和违约金约定，已付款不能直接视为损失。"],"turns":[{"issue":"违约损害赔偿","role":"主张方","text":"关于违约损害赔偿，拟用装修合同说明“存在合同义务”。申请就“损失或违约金依据可证明”补充说明。","mode":"规则推演"},{"issue":"违约损害赔偿","role":"答辩方","text":"现有材料能否直接证明“损失或违约金依据可证明”？请说明材料的形成时间、来源以及与本案的关联。","mode":"规则推演"},{"issue":"违约损害赔偿","role":"审理方","text":"请双方围绕“损失或违约金依据可证明”逐项核对损失清单、违约金条款，说明一致之处和具体异议。","mode":"规则推演"},{"issue":"解除合同","role":"主张方","text":"关于解除合同，拟用装修合同说明“存在有效合同关系”。申请就“解除通知或催告基础”补充说明。","mode":"规则推演"},{"issue":"解除合同","role":"答辩方","text":"现有材料能否直接证明“解除通知或催告基础”？请说明材料的形成时间、来源以及与本案的关联。","mode":"规则推演"},{"issue":"解除合同","role":"审理方","text":"请双方围绕“解除通知或催告基础”逐项核对催告函、解除通知，说明一致之处和具体异议。","mode":"规则推演"}],"draft":"# 合同纠纷 · 案件研判草稿\n\n内部教学推演，待人工复核。仅记录当事人陈述和材料名称，未审阅证据原件。\n\n## 一、案情陈述\n- 业主与装修公司签订合同，已支付预付款8万元\n- 公司施工两周后停工，超过约定工期两个月\n- 业主多次电话催促未果，希望解除合同并赔偿另行施工的损失\n\n## 二、请求与举证\n### 违约损害赔偿\n- 存在合同义务 ｜材料线索 装修合同\n- 对方存在违约行为 ｜材料线索 现场照片\n- 损失或违约金依据可证明 ｜待补证\n### 解除合同\n- 存在有效合同关系 ｜材料线索 装修合同\n- 对方存在根本违约或法定解除事由 ｜材料线索 现场照片\n- 解除通知或催告基础 ｜待补证\n\n## 三、引用核查\n筛选日期 2025-03-12\n- 民法典第577条 ｜法名与条号匹配，仍需核对原文与适用条件。\n- 民法典第584条 ｜法名与条号匹配，仍需核对原文与适用条件。\n- 民法典第585条 ｜法名与条号匹配，仍需核对原文与适用条件。\n- 民法典第563条 ｜法名与条号匹配，仍需核对原文与适用条件。\n- 民法典第566条 ｜法名与条号匹配，仍需核对原文与适用条件。\n- 民法典第585条 https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_60fb3863b7364b759123a42d1df568ca.html\n- 民法典第584条 https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_60fb3863b7364b759123a42d1df568ca.html\n- 民法典第577条 https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_60fb3863b7364b759123a42d1df568ca.html\n- 民法典第566条 https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_60fb3863b7364b759123a42d1df568ca.html\n- 民法典第563条 https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_60fb3863b7364b759123a42d1df568ca.html\n\n## 四、待核事项\n- 部分要件缺少事实或证据线索\n- 计算条件不足，已暂停相应任务\n- 条号匹配仍需核对条文和适用条件\n- 关于“解除合同 - 解除通知或催告基础”，是否可以补充或确认：催告函、解除通知、送达凭证？\n- 请核对合同价款、实际损失和违约金约定，已付款不能直接视为损失。"},{"schema":1,"case_id":"example-2","input":{"case_description":"员工入职后一直未签劳动合同。公司拖欠工资两个月，随后口头辞退员工。员工希望追索欠薪，并咨询二倍工资和解除赔偿。","case_type":"劳动争议","as_of":"2025-06-20","evidence":["入职记录","考勤表","工资流水"],"references":[]},"facts":["员工入职后一直未签劳动合同","公司拖欠工资两个月，随后口头辞退员工","员工希望追索欠薪，并咨询二倍工资和解除赔偿"],"claims":[{"claim_type":"未签劳动合同二倍工资","elements":[{"name":"存在劳动关系","materials":["考勤表","工资流水"],"need":[],"status":"satisfied"},{"name":"超过一个月未签书面劳动合同","materials":["入职记录"],"need":[],"status":"satisfied"},{"name":"请求未明显超过仲裁时效","materials":["工资流水"],"need":[],"status":"satisfied"}]},{"claim_type":"违法解除劳动合同赔偿金","elements":[{"name":"存在劳动关系","materials":["考勤表","工资流水"],"need":[],"status":"satisfied"},{"name":"用人单位作出解除行为","materials":[],"need":["辞退通知","解除通知","聊天记录","录音"],"status":"partial"},{"name":"解除缺乏合法依据或程序","materials":[],"need":["规章制度","违纪记录","绩效记录","工会通知"],"status":"partial"}]},{"claim_type":"拖欠工资","elements":[{"name":"存在工资支付义务","materials":["工资流水"],"need":[],"status":"satisfied"},{"name":"存在未足额支付事实","materials":["工资流水"],"need":[],"status":"satisfied"}]}],"gaps":[{"claim_id":"claim_2","claim_type":"违法解除劳动合同赔偿金","element_id":"element_2_2","element_name":"用人单位作出解除行为","status":"partial","required_evidence":["辞退通知","解除通知","聊天记录","录音"],"current_supporting_evidence":[],"risk":"已有事实线索但证据不足，需要补强后再形成较确定结论。","severity":"medium"},{"claim_id":"claim_2","claim_type":"违法解除劳动合同赔偿金","element_id":"element_2_3","element_name":"解除缺乏合法依据或程序","status":"partial","required_evidence":["规章制度","违纪记录","绩效记录","工会通知"],"current_supporting_evidence":[],"risk":"已有事实线索但证据不足，需要补强后再形成较确定结论。","severity":"medium"}],"tasks":[{"task_id":"task_claim_analysis","task_type":"claim_analysis","tool_name":"ClaimElementAgent","reason":"识别请求权基础并逐项分析构成要件。","priority":1,"depends_on":[],"status":"completed"},{"task_id":"task_legal_research","task_type":"legal_research","tool_name":"CaseLegalResearchAgent","reason":"需要检索或整理法律依据、类案和风险提示。","priority":2,"depends_on":["task_claim_analysis"],"status":"completed"},{"task_id":"task_limitation_check","task_type":"limitation_check","tool_name":"LimitationCalculator","reason":"案情涉及辞退、事故、逾期或时效表达，需要检查时效风险。","priority":3,"depends_on":["task_claim_analysis"],"status":"pending"},{"task_id":"task_damages_estimate","task_type":"damages_estimate","tool_name":"DamagesCalculator","reason":"案情包含赔偿、工资、违约金或付款损失，需要估算金额口径。","priority":4,"depends_on":["task_claim_analysis"],"status":"pending"},{"task_id":"task_evidence_gap","task_type":"evidence_gap","tool_name":"EvidenceGapAgent","reason":"基于请求权要件结果识别缺失证据和补证建议。","priority":5,"depends_on":["task_claim_analysis"],"status":"completed"}],"citations":{"mode":"retrieval","trusted_mode":true,"as_of":"2025-06-20","total_citations":8,"verified_citations":8,"unverified_citations":0,"citation_precision":1.0,"items":[{"claim_id":"claim_1","claim_type":"未签劳动合同二倍工资","citation":"劳动合同法第10条","verified":true,"message":"法名与条号匹配，仍需核对原文与适用条件。","source_title":"劳动合同法第10条","source_id":"劳动合同法第10条@2013-07-01","quote_checked":false},{"claim_id":"claim_1","claim_type":"未签劳动合同二倍工资","citation":"劳动合同法第82条","verified":true,"message":"法名与条号匹配，仍需核对原文与适用条件。","source_title":"劳动合同法第82条","source_id":"劳动合同法第82条@2013-07-01","quote_checked":false},{"claim_id":"claim_2","claim_type":"违法解除劳动合同赔偿金","citation":"劳动合同法第39条","verified":true,"message":"法名与条号匹配，仍需核对原文与适用条件。","source_title":"劳动合同法第39条","source_id":"劳动合同法第39条@2013-07-01","quote_checked":false},{"claim_id":"claim_2","claim_type":"违法解除劳动合同赔偿金","citation":"劳动合同法第40条","verified":true,"message":"法名与条号匹配，仍需核对原文与适用条件。","source_title":"劳动合同法第40条","source_id":"劳动合同法第40条@2013-07-01","quote_checked":false},{"claim_id":"claim_2","claim_type":"违法解除劳动合同赔偿金","citation":"劳动合同法第47条","verified":true,"message":"法名与条号匹配，仍需核对原文与适用条件。","source_title":"劳动合同法第47条","source_id":"劳动合同法第47条@2013-07-01","quote_checked":false},{"claim_id":"claim_2","claim_type":"违法解除劳动合同赔偿金","citation":"劳动合同法第87条","verified":true,"message":"法名与条号匹配，仍需核对原文与适用条件。","source_title":"劳动合同法第87条","source_id":"劳动合同法第87条@2013-07-01","quote_checked":false},{"claim_id":"claim_3","claim_type":"拖欠工资","citation":"劳动合同法第30条","verified":true,"message":"法名与条号匹配，仍需核对原文与适用条件。","source_title":"劳动合同法第30条","source_id":"劳动合同法第30条@2013-07-01","quote_checked":false},{"claim_id":"claim_3","claim_type":"拖欠工资","citation":"劳动合同法第85条","verified":true,"message":"法名与条号匹配，仍需核对原文与适用条件。","source_title":"劳动合同法第85条","source_id":"劳动合同法第85条@2013-07-01","quote_checked":false}],"unverified_items":[],"unsupported_claims":[],"needs_human_review":true,"summary":"匹配 8/8 条引用。匹配数量不代表法律正确率。"},"research":{"mode":"retrieval","success":true,"documents":[{"node_id":"劳动合同法第87条@2013-07-01","doc_type":"provision","text":"违法解除或终止劳动合同的赔偿金。","metadata":{"law":"劳动合同法","article_number":87,"title":"劳动合同法第87条","effective_from":"2013-07-01","effective_to":"","source":"https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_0abfdd261c03417b949df19d869add8d.html","kind":"topic","headings":[],"paragraphs":[],"related":["劳动合同法第47条"]},"score":0.14374603174603176,"trace":{"bm25":8.8787,"dense":0.656,"via":["劳动合同法第39条","劳动合同法第40条","劳动合同法第47条"],"rerank":null}},{"node_id":"劳动合同法第47条@2013-07-01","doc_type":"provision","text":"经济补偿计算，核实工龄与工资口径。","metadata":{"law":"劳动合同法","article_number":47,"title":"劳动合同法第47条","effective_from":"2013-07-01","effective_to":"","source":"https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_0abfdd261c03417b949df19d869add8d.html","kind":"topic","headings":[],"paragraphs":[],"related":["劳动合同法第87条"]},"score":0.13830998851894377,"trace":{"bm25":7.0773,"dense":0.342,"via":["劳动合同法第40条","劳动合同法第87条"],"rerank":null}},{"node_id":"劳动合同法第82条@2013-07-01","doc_type":"provision","text":"未签书面劳动合同与二倍工资，核实签署时间。","metadata":{"law":"劳动合同法","article_number":82,"title":"劳动合同法第82条","effective_from":"2013-07-01","effective_to":"","source":"https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_0abfdd261c03417b949df19d869add8d.html","kind":"topic","headings":[],"paragraphs":[],"related":["劳动合同法第10条"]},"score":0.13678688524590166,"trace":{"bm25":14.0357,"dense":0.6889,"via":["劳动合同法第10条"],"rerank":null}},{"node_id":"劳动合同法第30条@2013-07-01","doc_type":"provision","text":"工资拖欠与劳动报酬支付记录。","metadata":{"law":"劳动合同法","article_number":30,"title":"劳动合同法第30条","effective_from":"2013-07-01","effective_to":"","source":"https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_0abfdd261c03417b949df19d869add8d.html","kind":"topic","headings":[],"paragraphs":[],"related":["劳动合同法第85条"]},"score":0.13528054740957968,"trace":{"bm25":10.0274,"dense":0.5021,"via":["劳动合同法第85条"],"rerank":null}},{"node_id":"劳动合同法第40条@2013-07-01","doc_type":"provision","text":"解除劳动合同的条件、通知和替代安排。","metadata":{"law":"劳动合同法","article_number":40,"title":"劳动合同法第40条","effective_from":"2013-07-01","effective_to":"","source":"https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_0abfdd261c03417b949df19d869add8d.html","kind":"topic","headings":[],"paragraphs":[],"related":["劳动合同法第47条","劳动合同法第87条"]},"score":0.13477651515151517,"trace":{"bm25":6.9812,"dense":0.6099,"via":["劳动合同法第39条"],"rerank":null}},{"node_id":"劳动合同法第10条@2013-07-01","doc_type":"provision","text":"建立劳动关系、用工时间与书面劳动合同。","metadata":{"law":"劳动合同法","article_number":10,"title":"劳动合同法第10条","effective_from":"2013-07-01","effective_to":"","source":"https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_0abfdd261c03417b949df19d869add8d.html","kind":"topic","headings":[],"paragraphs":[],"related":["劳动合同法第82条"]},"score":0.13430998851894377,"trace":{"bm25":6.1006,"dense":0.5196,"via":["劳动合同法第82条"],"rerank":null}},{"node_id":"劳动合同法第39条@2013-07-01","doc_type":"provision","text":"单位解除劳动合同的事由与证据。","metadata":{"law":"劳动合同法","article_number":39,"title":"劳动合同法第39条","effective_from":"2013-07-01","effective_to":"","source":"https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_0abfdd261c03417b949df19d869add8d.html","kind":"topic","headings":[],"paragraphs":[],"related":["劳动合同法第40条","劳动合同法第87条"]},"trace":{"exact_retry":true}},{"node_id":"劳动合同法第85条@2013-07-01","doc_type":"provision","text":"劳动报酬、加班费及经济补偿的行政处理。","metadata":{"law":"劳动合同法","article_number":85,"title":"劳动合同法第85条","effective_from":"2013-07-01","effective_to":"","source":"https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_0abfdd261c03417b949df19d869add8d.html","kind":"topic","headings":[],"paragraphs":[],"related":["劳动合同法第30条"]},"trace":{"exact_retry":true}}],"retries":["劳动合同法第39条","劳动合同法第85条"],"history":[],"requested":["劳动合同法第10条","劳动合同法第82条","劳动合同法第39条","劳动合同法第40条","劳动合同法第47条","劳动合同法第87条","劳动合同法第30条","劳动合同法第85条"],"engine":"BM25 + LSA + RRF"},"review":{"priority":"常规复核","reasons":["计算条件不足，已暂停相应任务","条号匹配仍需核对条文和适用条件"],"status":"待复核"},"questions":["请核实适用的时效类型及起算日，案发日不能自动当作起算日。","请确认工龄、平均月工资以及赔偿或补偿的计算口径。"],"turns":[{"issue":"未签劳动合同二倍工资","role":"主张方","text":"关于未签劳动合同二倍工资，拟用考勤表、工资流水说明“存在劳动关系”。申请就“存在劳动关系”补充说明。","mode":"规则推演"},{"issue":"未签劳动合同二倍工资","role":"答辩方","text":"现有材料能否直接证明“存在劳动关系”？请说明材料的形成时间、来源以及与本案的关联。","mode":"规则推演"},{"issue":"未签劳动合同二倍工资","role":"审理方","text":"请双方围绕“存在劳动关系”逐项核对相关材料原件与形成记录，说明一致之处和具体异议。","mode":"规则推演"},{"issue":"违法解除劳动合同赔偿金","role":"主张方","text":"关于违法解除劳动合同赔偿金，拟用考勤表、工资流水说明“存在劳动关系”。申请就“用人单位作出解除行为”补充说明。","mode":"规则推演"},{"issue":"违法解除劳动合同赔偿金","role":"答辩方","text":"现有材料能否直接证明“用人单位作出解除行为”？请说明材料的形成时间、来源以及与本案的关联。","mode":"规则推演"},{"issue":"违法解除劳动合同赔偿金","role":"审理方","text":"请双方围绕“用人单位作出解除行为”逐项核对辞退通知、解除通知，说明一致之处和具体异议。","mode":"规则推演"},{"issue":"拖欠工资","role":"主张方","text":"关于拖欠工资，拟用工资流水说明“存在工资支付义务”。申请就“存在工资支付义务”补充说明。","mode":"规则推演"},{"issue":"拖欠工资","role":"答辩方","text":"现有材料能否直接证明“存在工资支付义务”？请说明材料的形成时间、来源以及与本案的关联。","mode":"规则推演"},{"issue":"拖欠工资","role":"审理方","text":"请双方围绕“存在工资支付义务”逐项核对相关材料原件与形成记录，说明一致之处和具体异议。","mode":"规则推演"}],"draft":"# 劳动争议 · 案件研判草稿\n\n内部教学推演，待人工复核。仅记录当事人陈述和材料名称，未审阅证据原件。\n\n## 一、案情陈述\n- 员工入职后一直未签劳动合同\n- 公司拖欠工资两个月，随后口头辞退员工\n- 员工希望追索欠薪，并咨询二倍工资和解除赔偿\n\n## 二、请求与举证\n### 未签劳动合同二倍工资\n- 存在劳动关系 ｜材料线索 考勤表、工资流水\n- 超过一个月未签书面劳动合同 ｜材料线索 入职记录\n- 请求未明显超过仲裁时效 ｜材料线索 工资流水\n### 违法解除劳动合同赔偿金\n- 存在劳动关系 ｜材料线索 考勤表、工资流水\n- 用人单位作出解除行为 ｜待补证\n- 解除缺乏合法依据或程序 ｜待补证\n### 拖欠工资\n- 存在工资支付义务 ｜材料线索 工资流水\n- 存在未足额支付事实 ｜材料线索 工资流水\n\n## 三、引用核查\n筛选日期 2025-06-20\n- 劳动合同法第10条 ｜法名与条号匹配，仍需核对原文与适用条件。\n- 劳动合同法第82条 ｜法名与条号匹配，仍需核对原文与适用条件。\n- 劳动合同法第39条 ｜法名与条号匹配，仍需核对原文与适用条件。\n- 劳动合同法第40条 ｜法名与条号匹配，仍需核对原文与适用条件。\n- 劳动合同法第47条 ｜法名与条号匹配，仍需核对原文与适用条件。\n- 劳动合同法第87条 ｜法名与条号匹配，仍需核对原文与适用条件。\n- 劳动合同法第30条 ｜法名与条号匹配，仍需核对原文与适用条件。\n- 劳动合同法第85条 ｜法名与条号匹配，仍需核对原文与适用条件。\n- 劳动合同法第87条 https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_0abfdd261c03417b949df19d869add8d.html\n- 劳动合同法第47条 https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_0abfdd261c03417b949df19d869add8d.html\n- 劳动合同法第82条 https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_0abfdd261c03417b949df19d869add8d.html\n- 劳动合同法第30条 https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_0abfdd261c03417b949df19d869add8d.html\n- 劳动合同法第40条 https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_0abfdd261c03417b949df19d869add8d.html\n- 劳动合同法第10条 https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_0abfdd261c03417b949df19d869add8d.html\n- 劳动合同法第39条 https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_0abfdd261c03417b949df19d869add8d.html\n- 劳动合同法第85条 https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_0abfdd261c03417b949df19d869add8d.html\n\n## 四、待核事项\n- 计算条件不足，已暂停相应任务\n- 条号匹配仍需核对条文和适用条件\n- 请核实适用的时效类型及起算日，案发日不能自动当作起算日。\n- 请确认工龄、平均月工资以及赔偿或补偿的计算口径。"},{"schema":1,"case_id":"example-3","input":{"case_description":"买卖双方约定在2020年8月交货。买方付款后，卖方到期仍未交货。买方要求解除合同并赔偿损失。","case_type":"合同纠纷","as_of":"2020-09-30","evidence":["买卖合同","付款凭证","催告函"],"references":[]},"facts":["买卖双方约定在2020年8月交货","买方付款后，卖方到期仍未交货","买方要求解除合同并赔偿损失"],"claims":[{"claim_type":"违约损害赔偿","elements":[{"name":"存在合同义务","materials":["买卖合同"],"need":[],"status":"satisfied"},{"name":"对方存在违约行为","materials":[],"need":["聊天记录","催告记录","验收记录","照片"],"status":"missing"},{"name":"损失或违约金依据可证明","materials":[],"need":["损失清单","违约金条款","补救费用发票","维修结算单"],"status":"partial"}]},{"claim_type":"解除合同","elements":[{"name":"存在有效合同关系","materials":["买卖合同"],"need":[],"status":"satisfied"},{"name":"对方存在根本违约或法定解除事由","materials":["催告函"],"need":[],"status":"satisfied"},{"name":"解除通知或催告基础","materials":["催告函"],"need":[],"status":"satisfied"}]}],"gaps":[{"claim_id":"claim_1","claim_type":"违约损害赔偿","element_id":"element_1_2","element_name":"对方存在违约行为","status":"missing","required_evidence":["聊天记录","催告记录","验收记录","照片"],"current_supporting_evidence":[],"risk":"关键构成要件缺少事实或证据支撑，直接影响该请求能否成立。","severity":"high"},{"claim_id":"claim_1","claim_type":"违约损害赔偿","element_id":"element_1_3","element_name":"损失或违约金依据可证明","status":"partial","required_evidence":["损失清单","违约金条款","补救费用发票","维修结算单"],"current_supporting_evidence":[],"risk":"已有事实线索但证据不足，需要补强后再形成较确定结论。","severity":"medium"}],"tasks":[{"task_id":"task_claim_analysis","task_type":"claim_analysis","tool_name":"ClaimElementAgent","reason":"识别请求权基础并逐项分析构成要件。","priority":1,"depends_on":[],"status":"completed"},{"task_id":"task_legal_research","task_type":"legal_research","tool_name":"CaseLegalResearchAgent","reason":"需要检索或整理法律依据、类案和风险提示。","priority":2,"depends_on":["task_claim_analysis"],"status":"completed"},{"task_id":"task_damages_estimate","task_type":"damages_estimate","tool_name":"DamagesCalculator","reason":"案情包含赔偿、工资、违约金或付款损失，需要估算金额口径。","priority":4,"depends_on":["task_claim_analysis"],"status":"pending"},{"task_id":"task_evidence_gap","task_type":"evidence_gap","tool_name":"EvidenceGapAgent","reason":"基于请求权要件结果识别缺失证据和补证建议。","priority":5,"depends_on":["task_claim_analysis"],"status":"completed"}],"citations":{"mode":"retrieval","trusted_mode":true,"as_of":"2020-09-30","total_citations":5,"verified_citations":0,"unverified_citations":5,"citation_precision":0.0,"items":[{"claim_id":"claim_1","claim_type":"违约损害赔偿","citation":"民法典第577条","verified":false,"message":"指定日期未匹配该版本，请另查历史条文与过渡规则。","source_title":"","source_id":"","quote_checked":false},{"claim_id":"claim_1","claim_type":"违约损害赔偿","citation":"民法典第584条","verified":false,"message":"指定日期未匹配该版本，请另查历史条文与过渡规则。","source_title":"","source_id":"","quote_checked":false},{"claim_id":"claim_1","claim_type":"违约损害赔偿","citation":"民法典第585条","verified":false,"message":"指定日期未匹配该版本，请另查历史条文与过渡规则。","source_title":"","source_id":"","quote_checked":false},{"claim_id":"claim_2","claim_type":"解除合同","citation":"民法典第563条","verified":false,"message":"指定日期未匹配该版本，请另查历史条文与过渡规则。","source_title":"","source_id":"","quote_checked":false},{"claim_id":"claim_2","claim_type":"解除合同","citation":"民法典第566条","verified":false,"message":"指定日期未匹配该版本，请另查历史条文与过渡规则。","source_title":"","source_id":"","quote_checked":false}],"unverified_items":[{"claim_id":"claim_1","claim_type":"违约损害赔偿","citation":"民法典第577条","verified":false,"message":"指定日期未匹配该版本，请另查历史条文与过渡规则。","source_title":"","source_id":"","quote_checked":false},{"claim_id":"claim_1","claim_type":"违约损害赔偿","citation":"民法典第584条","verified":false,"message":"指定日期未匹配该版本，请另查历史条文与过渡规则。","source_title":"","source_id":"","quote_checked":false},{"claim_id":"claim_1","claim_type":"违约损害赔偿","citation":"民法典第585条","verified":false,"message":"指定日期未匹配该版本，请另查历史条文与过渡规则。","source_title":"","source_id":"","quote_checked":false},{"claim_id":"claim_2","claim_type":"解除合同","citation":"民法典第563条","verified":false,"message":"指定日期未匹配该版本，请另查历史条文与过渡规则。","source_title":"","source_id":"","quote_checked":false},{"claim_id":"claim_2","claim_type":"解除合同","citation":"民法典第566条","verified":false,"message":"指定日期未匹配该版本，请另查历史条文与过渡规则。","source_title":"","source_id":"","quote_checked":false}],"unsupported_claims":[{"claim_id":"claim_1","claim_type":"违约损害赔偿","reason":"该请求缺少匹配依据。"},{"claim_id":"claim_2","claim_type":"解除合同","reason":"该请求缺少匹配依据。"}],"needs_human_review":true,"summary":"匹配 0/5 条引用。匹配数量不代表法律正确率。"},"research":{"mode":"retrieval","success":true,"documents":[{"node_id":"合同法第107条@1999-10-01","doc_type":"provision","text":"历史条文。违约责任、履行与损失赔偿。","metadata":{"law":"合同法","article_number":107,"title":"合同法第107条","effective_from":"1999-10-01","effective_to":"2021-01-01","source":"https://neris.csrc.gov.cn/falvfagui/rdqsHeader/mainbody?navbarId=1&secFutrsLawId=c233ba5b69bc4c49bea01157f463b27e","kind":"topic","headings":[],"paragraphs":[],"related":["合同法第113条","合同法第114条"]},"score":0.03574603174603175,"trace":{"bm25":3.3373,"dense":0.6385,"via":["合同法第97条"],"rerank":null}},{"node_id":"合同法第114条@1999-10-01","doc_type":"provision","text":"历史条文。违约金与调整。","metadata":{"law":"合同法","article_number":114,"title":"合同法第114条","effective_from":"1999-10-01","effective_to":"2021-01-01","source":"https://neris.csrc.gov.cn/falvfagui/rdqsHeader/mainbody?navbarId=1&secFutrsLawId=c233ba5b69bc4c49bea01157f463b27e","kind":"topic","headings":[],"paragraphs":[],"related":["合同法第113条"]},"score":0.03323602219376867,"trace":{"bm25":0.1521,"dense":0.3611,"via":["合同法第113条"],"rerank":null}},{"node_id":"合同法第97条@1999-10-01","doc_type":"provision","text":"历史条文。解除合同后的返还与损失。","metadata":{"law":"合同法","article_number":97,"title":"合同法第97条","effective_from":"1999-10-01","effective_to":"2021-01-01","source":"https://neris.csrc.gov.cn/falvfagui/rdqsHeader/mainbody?navbarId=1&secFutrsLawId=c233ba5b69bc4c49bea01157f463b27e","kind":"topic","headings":[],"paragraphs":[],"related":["合同法第107条"]},"score":0.03278688524590164,"trace":{"bm25":4.57,"dense":0.7869,"via":[],"rerank":null}},{"node_id":"合同法第113条@1999-10-01","doc_type":"provision","text":"历史条文。损失赔偿范围。","metadata":{"law":"合同法","article_number":113,"title":"合同法第113条","effective_from":"1999-10-01","effective_to":"2021-01-01","source":"https://neris.csrc.gov.cn/falvfagui/rdqsHeader/mainbody?navbarId=1&secFutrsLawId=c233ba5b69bc4c49bea01157f463b27e","kind":"topic","headings":[],"paragraphs":[],"related":["合同法第114条"]},"score":0.03225806451612903,"trace":{"bm25":3.7042,"dense":0.6723,"via":[],"rerank":null}},{"node_id":"合同法第94条@1999-10-01","doc_type":"provision","text":"历史条文。解除合同、催告与迟延履行。","metadata":{"law":"合同法","article_number":94,"title":"合同法第94条","effective_from":"1999-10-01","effective_to":"2021-01-01","source":"https://neris.csrc.gov.cn/falvfagui/rdqsHeader/mainbody?navbarId=1&secFutrsLawId=c233ba5b69bc4c49bea01157f463b27e","kind":"topic","headings":[],"paragraphs":[],"related":["合同法第96条","合同法第97条"]},"score":0.031009615384615385,"trace":{"bm25":3.082,"dense":0.4683,"via":[],"rerank":null}},{"node_id":"合同法第96条@1999-10-01","doc_type":"provision","text":"历史条文。解除通知与异议。","metadata":{"law":"合同法","article_number":96,"title":"合同法第96条","effective_from":"1999-10-01","effective_to":"2021-01-01","source":"https://neris.csrc.gov.cn/falvfagui/rdqsHeader/mainbody?navbarId=1&secFutrsLawId=c233ba5b69bc4c49bea01157f463b27e","kind":"topic","headings":[],"paragraphs":[],"related":["合同法第97条"]},"score":0.030776515151515152,"trace":{"bm25":1.1725,"dense":0.5972,"via":[],"rerank":null}}],"retries":["民法典第577条","民法典第584条","民法典第585条","民法典第563条","民法典第566条"],"history":[{"requested":"民法典第577条","related":"合同法第107条"},{"requested":"民法典第584条","related":"合同法第113条"},{"requested":"民法典第585条","related":"合同法第114条"},{"requested":"民法典第563条","related":"合同法第94条"},{"requested":"民法典第566条","related":"合同法第97条"}],"requested":["民法典第577条","民法典第584条","民法典第585条","民法典第563条","民法典第566条"],"engine":"BM25 + LSA + RRF"},"review":{"priority":"优先复核","reasons":["存在未匹配的依据或引文","存在历史版本线索，需核对过渡规则","部分要件缺少事实或证据线索","计算条件不足，已暂停相应任务"],"status":"待复核"},"questions":["关于“违约损害赔偿 - 对方存在违约行为”，是否可以补充或确认：聊天记录、催告记录、验收记录？","请核对合同价款、实际损失和违约金约定，已付款不能直接视为损失。"],"turns":[{"issue":"违约损害赔偿","role":"主张方","text":"关于违约损害赔偿，拟用买卖合同说明“存在合同义务”。申请就“对方存在违约行为”补充说明。","mode":"规则推演"},{"issue":"违约损害赔偿","role":"答辩方","text":"现有材料能否直接证明“对方存在违约行为”？请说明材料的形成时间、来源以及与本案的关联。","mode":"规则推演"},{"issue":"违约损害赔偿","role":"审理方","text":"请双方围绕“对方存在违约行为”逐项核对聊天记录、催告记录，说明一致之处和具体异议。","mode":"规则推演"},{"issue":"解除合同","role":"主张方","text":"关于解除合同，拟用买卖合同说明“存在有效合同关系”。申请就“存在有效合同关系”补充说明。","mode":"规则推演"},{"issue":"解除合同","role":"答辩方","text":"现有材料能否直接证明“存在有效合同关系”？请说明材料的形成时间、来源以及与本案的关联。","mode":"规则推演"},{"issue":"解除合同","role":"审理方","text":"请双方围绕“存在有效合同关系”逐项核对相关材料原件与形成记录，说明一致之处和具体异议。","mode":"规则推演"}],"draft":"# 合同纠纷 · 案件研判草稿\n\n内部教学推演，待人工复核。仅记录当事人陈述和材料名称，未审阅证据原件。\n\n## 一、案情陈述\n- 买卖双方约定在2020年8月交货\n- 买方付款后，卖方到期仍未交货\n- 买方要求解除合同并赔偿损失\n\n## 二、请求与举证\n### 违约损害赔偿\n- 存在合同义务 ｜材料线索 买卖合同\n- 对方存在违约行为 ｜待补证\n- 损失或违约金依据可证明 ｜待补证\n### 解除合同\n- 存在有效合同关系 ｜材料线索 买卖合同\n- 对方存在根本违约或法定解除事由 ｜材料线索 催告函\n- 解除通知或催告基础 ｜材料线索 催告函\n\n## 三、引用核查\n筛选日期 2020-09-30\n- 民法典第577条 ｜指定日期未匹配该版本，请另查历史条文与过渡规则。\n- 民法典第584条 ｜指定日期未匹配该版本，请另查历史条文与过渡规则。\n- 民法典第585条 ｜指定日期未匹配该版本，请另查历史条文与过渡规则。\n- 民法典第563条 ｜指定日期未匹配该版本，请另查历史条文与过渡规则。\n- 民法典第566条 ｜指定日期未匹配该版本，请另查历史条文与过渡规则。\n- 历史线索 合同法第107条，须另核过渡规则。\n- 历史线索 合同法第113条，须另核过渡规则。\n- 历史线索 合同法第114条，须另核过渡规则。\n- 历史线索 合同法第94条，须另核过渡规则。\n- 历史线索 合同法第97条，须另核过渡规则。\n\n## 四、待核事项\n- 存在未匹配的依据或引文\n- 存在历史版本线索，需核对过渡规则\n- 部分要件缺少事实或证据线索\n- 计算条件不足，已暂停相应任务\n- 关于“违约损害赔偿 - 对方存在违约行为”，是否可以补充或确认：聊天记录、催告记录、验收记录？\n- 请核对合同价款、实际损失和违约金约定，已付款不能直接视为损失。"}];
+const samples = [
+  {label:"装修停工",case_type:"合同纠纷",as_of:"2025-03-12",case_description:"业主与装修公司签订合同，已支付预付款8万元。公司施工两周后停工，超过约定工期两个月。业主多次电话催促未果，希望解除合同并赔偿另行施工的损失。",evidence:["装修合同","银行转账记录","现场照片"]},
+  {label:"劳动争议",case_type:"劳动争议",as_of:"2025-06-20",case_description:"员工入职后一直未签劳动合同。公司拖欠工资两个月，随后口头辞退员工。员工希望追索欠薪，并咨询二倍工资和解除赔偿。",evidence:["入职记录","考勤表","工资流水"]},
+  {label:"历史版本",case_type:"合同纠纷",as_of:"2020-09-30",case_description:"买卖双方约定在2020年8月交货。买方付款后，卖方到期仍未交货。买方要求解除合同并赔偿损失。",evidence:["买卖合同","付款凭证","催告函"]}
+];
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const tag=(text,warn=false)=>`<span class="tag ${warn?"warn":""}">${esc(text)}</span>`;
+let result=null,tab=0,request=0,index=0;
+const names=["研判概览","法条溯源","模拟庭辩","文书草稿"];
+function button(parent,title,fn){
+ const b=document.createElement("button");b.textContent=title;b.onclick=fn;$(parent).append(b);
+}
+function select(parent,id){
+ [...$(parent).children].forEach((b,i)=>{b.classList.toggle("selected",id===i);b.setAttribute("aria-pressed",String(id===i))});
+}
+function overview(r){
+ const c=r.citations;
+ const metric=(v,k)=>`<div class="metric"><b>${v}</b><small>${k}</small></div>`;
+ let html=`<div class="hero"><div class="row spread"><small>研判摘要 · ${esc(r.input.as_of)}</small>${tag(r.review.priority,true)}</div>
+ <h2>${esc(r.claims.map(x=>x.claim_type).join(" · ")||"暂未识别具体请求")}</h2>
+ <div class="metrics">${metric(r.claims.length,"候选请求") +metric(r.gaps.length,"待补要件")+metric(c.verified_citations+"/"+c.total_citations,"引用匹配")}</div></div>`;
+ html+='<div class="row spread"><h2>要件与证据</h2><small>按材料名称匹配</small></div>';
+ for(const claim of r.claims){
+ html+=`<div class="block"><h3>${esc(claim.claim_type)}</h3>${claim.elements.map(e=>`<div class="line"><div>${esc(e.name)}<p class="sub">${e.materials.length?"对应材料　"+esc(e.materials.join("、")):"建议补充　"+esc(e.need.join("、")||"相关证明材料")}</p></div>${tag(e.materials.length?"有线索":"待补证",!e.materials.length)}</div>`).join("")}</div>`;
+ }
+ html+='<div class="block"><h3>复核事项</h3>'+[...r.review.reasons,...r.questions].map(q=>'<div class="line">'+esc(q)+'</div>').join("")+'</div>';
+ return html+'<details><summary>查看任务执行记录</summary>'+r.tasks.map(t=>`<div class="item">${tag(t.status==="completed"?"已执行":"待补充",t.status!=="completed")}　${esc(t.reason)}</div>`).join("")+'</details>';
+}
+function graphView(r){
+ const s=r.research,docs=s.documents, titles=docs.map(d=>d.metadata.title);
+ const all=[...new Set([...s.requested,...titles])];
+ if(!all.length)return "";
+ const nodes=all.map((title,i)=>({title,x:i%2===0?124:536,y:34+Math.floor(i/2)*61}));
+ const height=Math.ceil(all.length/2)*61+12;
+ const edges=[];
+ for(const d of docs){
+   for(const title of d.trace.via||[]){
+     if(all.includes(title))edges.push([title,d.metadata.title,false]);
+   }
+ }
+ for(const h of s.history)edges.push([h.requested,h.related,true]);
+ const paths=edges.map(([a,b,old])=>{
+  const from=nodes.find(n=>n.title===a),to=nodes.find(n=>n.title===b);
+  if(!from||!to)return "";
+  const ax=from.x===124?235:425,bx=to.x===124?235:425;
+  const mid=ax===bx?(ax===235?294:366):330;
+  return `<path d="M${ax} ${from.y} C${mid} ${from.y} ${mid} ${to.y} ${bx} ${to.y}" fill="none" stroke="${old?"#c18137":"#62a29c"}" stroke-width="1.8" ${old?'stroke-dasharray="5 4"':""}><title>${esc(a)} → ${esc(b)}</title></path>`;
+ }).join("");
+ const boxes=nodes.map((n,i)=>{
+  const hit=titles.includes(n.title);
+  return `<g data-node="${i}" tabindex="0" role="button" aria-label="${esc(n.title)}"><rect x="${n.x-111}" y="${n.y-21}" width="222" height="42" rx="8" fill="${hit?"#e5f2ef":"#fff1db"}" stroke="${hit?"#a2cfc5":"#edc98a"}"/><text x="${n.x}" y="${n.y+6}" text-anchor="middle" font-size="17" fill="#153e46">${esc(n.title.length>12?n.title.slice(0,11)+"…":n.title)}</text></g>`;
+ }).join("");
+ return `<div class="block"><h3>法条关系　<small>选择节点查看路径</small></h3><div style="padding:10px"><svg id="network" viewBox="0 0 660 ${height}" style="width:100%;max-width:680px;margin:auto;cursor:pointer">${paths}${boxes}</svg><small>绿色为检索候选，橙色为未命中条号。实线表示主题关联，虚线表示历史线索。</small><div id="route" class="item" aria-live="polite">${edges.length?"关系来自内置教学目录，不能据此推定法条适用。":"本次候选之间没有记录到关联路径。"}</div></div></div>`;
+}
+function connectGraph(r){
+ const s=r.research,all=[...new Set([...s.requested,...s.documents.map(d=>d.metadata.title)])];
+ for(const el of document.querySelectorAll("#network g")){
+  const activate=()=>{
+   const name=all[Number(el.dataset.node)], d=s.documents.find(d=>d.metadata.title===name);
+   const links=s.history.filter(h=>[h.related,h.requested].includes(name)).map(h=>h.requested+" → "+h.related);
+   for(const row of s.documents){
+    for(const v of row.trace.via||[]){
+     if([v,row.metadata.title].includes(name))links.push(v+" → "+row.metadata.title);
+    }
+   }
+   $("route").textContent=name+" · "+(d?.text||"未在筛选日期命中，请复核。")+" "+links.join(" / ");
+   for(const node of document.querySelectorAll("#network rect"))node.setAttribute("stroke-width","1");
+   el.querySelector("rect").setAttribute("stroke-width","4");
+  };
+  el.onclick=activate;el.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();activate()}};
+ }
+}
+function sources(r){
+ const s=r.research;
+ let h=`<h2>引用核验</h2><p class="sub">${esc(s.engine)} · ${esc(r.input.as_of)} · 补检 ${s.retries.length} 项</p><p class="item">${esc(r.citations.summary)} 主题摘要仅供定位，请打开出处查阅原文。</p>`;
+ h+=graphView(r);
+ for(const t of s.history)h+=`<div class="item">${tag("历史线索",true)}　${esc(t.requested)} → ${esc(t.related)}<p class="sub">关联条文仅供检索，需另查过渡规则。</p></div>`;
+ for(const row of r.citations.items){
+ const doc=s.documents.find(d=>d.node_id===row.source_id);
+ h+=`<div class="item"><div class="row spread"><h3>${esc(row.citation)}</h3>${tag(row.quote_checked?"引文匹配":row.verified?"条号匹配":"待核对",!row.verified)}</div><p>${esc(doc?.text||row.message)}</p><small>${esc(row.claim_type)} · ${row.verified?esc(row.message):"未采纳"}</small>${doc?origin(doc):""}</div>`;
+ }
+ h+='<details open><summary>查看检索路径与候选条文（'+s.documents.length+'）</summary>';
+ for(const d of s.documents){
+ const t=d.trace;
+ h+=`<div class="item"><b>${esc(d.metadata.title)}</b>　<small>${t.exact_retry?"条号补检":t.historical?"历史关联":"BM25 "+esc(t.bm25)+" / 余弦 "+esc(t.dense)+(t.rerank!=null?" / 重排 "+esc(t.rerank):"")}</small><p>${esc(d.text)}</p>${t.via?.length?"<small>关联自 "+esc(t.via.join("、"))+"</small>":""}${origin(d)}</div>`;
+ }
+ return h+'</details>';
+}
+function origin(d){
+ const m=d.metadata;
+ return `<p class="sub">${esc(m.headings.join(" ")+ " "+m.effective_from)} 起 · ${m.effective_to?esc(m.effective_to)+" 起失效":"未标截止日"}　${m.kind==="topic"?"主题摘要":"本地原文"}　${m.source.startsWith("https://")?'<a target="_blank" rel="noopener noreferrer" href="'+esc(m.source)+'">查看出处 ↗</a>':""}</p>`;
+}
+function debate(r){
+ let last="",h="<h2>模拟庭辩</h2><p class='sub'>按请求展开，供练习举证与质证。发言不代表当事人真实意见。</p>";
+ for(const t of r.turns){
+ if(last!==t.issue){if(last)h+="</div>";last=t.issue;h+='<div class="block"><h3>'+esc(last)+'</h3>'}
+ h+=`<div class="line">${tag(t.role,t.role==="答辩方")}<div>${esc(t.text)}<p class="sub">${esc(t.mode)}</p></div></div>`;
+ }
+ return h+(last?"</div>":"<p class='item'>缺少可推演的请求，请先明确诉求。</p>");
+}
+function render(){
+ select("tabs",tab);
+ $("out").innerHTML=!result?"请先选择示例或输入案情，再开始研判。":tab===0?overview(result):tab===1?sources(result):tab===2?debate(result):"<pre>"+esc(result.draft)+"</pre>";
+ if(result&&tab===1)connectGraph(result);
+}
+function invalidate(){
+ request++;result=null;$("review").hidden=true;$("save").disabled=$("doc").disabled=true;
+ $("run").disabled=false;$("progress").textContent="输入已更新，请重新研判";render();
+}
+function finish(r,memo){
+ result=r;$("review").hidden=false;$("save").disabled=$("doc").disabled=false;
+ $("note").value=memo?.note||"";$("status").value=memo?.status||"待复核";
+ $("progress").textContent=replay?"离线回放 · 仅展示内置案例":"已执行 "+r.tasks.filter(t=>t.status==="completed").length+" / "+r.tasks.length+" 项任务 · 请复核";
+ render();
+}
+function fill(d){
+ $("kind").value=d.case_type;$("date").value=d.as_of;$("facts").value=d.case_description;
+ $("evidence").value=d.evidence.join("\n");$("ref").value=d.references?.[0]?.title||"";$("quote").value=d.references?.[0]?.quote||"";
+ $("extra").open=!!$("ref").value;
+}
+async function run(memo=null){
+ invalidate();const token=request;
+ if(replay){finish(replay[index],memo);return}
+ const title=$("ref").value.trim(),quote=$("quote").value.trim();
+ if(quote&&!title){$("progress").textContent="请填写引文对应的法名和条号";return}
+ const body={case_type:$("kind").value,as_of:$("date").value,case_description:$("facts").value,
+ evidence:$("evidence").value.split("\n").map(s=>s.trim()).filter(Boolean),references:title?[{title,quote}]:[]};
+ $("run").disabled=true;$("progress").textContent="正在整理案情…";
+ try{
+  const res=await fetch("/api/analyze",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+  if(!res.ok)throw Error(res.status===422?"请检查案情长度、日期及材料数量（最多30项）":"服务暂不可用");
+  const reader=res.body.pipeThrough(new TextDecoderStream()).getReader();let buffer="";
+  while(true){
+   const {done,value}=await reader.read();
+   if(token!==request){await reader.cancel();return}
+   if(done)break;
+   buffer+=value;const parts=buffer.split("\n\n");buffer=parts.pop();
+   for(const part of parts){
+    const e=JSON.parse(part.slice(6));if(e.error)throw Error(e.error);
+    $("progress").textContent=e.stage+(e.turn?" · "+e.turn.role:"");
+    if(e.turn){const p=document.createElement("p");p.className="item";p.textContent=e.turn.role+"  "+e.turn.text;$("out").append(p)}
+    if(e.result)finish(e.result,memo);
+   }
+  }
+  if(!result)throw Error("连接中断，请重试");
+ }catch(e){if(token===request)$("progress").textContent=location.protocol==="file:"?"请运行启动脚本，或打开 demo.html":e.message}
+ finally{if(token===request)$("run").disabled=false}
+}
+function sample(i){index=i;tab=0;select("samples",i);fill(samples[i]);run()}
+names.forEach((n,i)=>button("tabs",n,()=>{tab=i;render()}));
+samples.forEach((d,i)=>button("samples",d.label,()=>sample(i)));
+$("form").onsubmit=e=>{e.preventDefault();run()};
+$("form").oninput=()=>{select("samples",-1);invalidate()};
+$("reset").onclick=()=>{fill({case_type:"合同纠纷",case_description:"",as_of:"",evidence:[]});select("samples",-1);invalidate();$("facts").focus()};
+function save(name,text,type){
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+function memo(){return {status:$("status").value,note:$("note").value}}
+$("save").onclick=()=>save("case_state.json",JSON.stringify({...result,review:{...result.review,...memo()}},null,2),"application/json");
+$("doc").onclick=()=>save("案件研判草稿.md",result.draft+"\n\n## 人工复核 · "+memo().status+"\n"+memo().note,"text/markdown;charset=utf-8");
+$("load").onclick=()=>$("file").click();
+$("file").onchange=async()=>{
+ const file=$("file").files[0];if(!file)return;
+ try{
+  if(file.size>4000000)throw Error();
+  const d=JSON.parse(await file.text());
+  if(d.schema!==1||!Array.isArray(d.input.evidence)||typeof d.input.case_description!=="string"||d.input.references?.length>1)throw Error();
+  invalidate();fill(d.input);select("samples",-1);tab=0;await run({note:String(d.review?.note||""),status:"待复核"});
+ }catch{$("progress").textContent="请选择本工作台导出的案件 JSON 文件"}
+ $("file").value="";
+};
+if(replay){
+ $("mode").textContent="离线案例回放";for(const id of ["load","extra","reset","run"])$(id).hidden=true;
+ for(const id of ["kind","date","facts","evidence"])$(id).disabled=true;
+}
+sample(0);
+</script></body></html>

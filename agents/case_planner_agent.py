@@ -40,7 +40,7 @@ class CasePlannerAgent:
     """
 
     LIMITATION_KEYWORDS = ["时效", "过期", "多久", "最近", "去年", "离职", "辞退", "事故", "逾期"]
-    DAMAGES_KEYWORDS = ["赔偿", "赔偿金", "违约金", "工资", "金额", "付款", "8万", "损失", "退款"]
+    DAMAGES_KEYWORDS = ["赔偿", "补偿", "违约金", "工资", "金额", "付款", "损失", "退款"]
     RESEARCH_KEYWORDS = [
         "法条", "案例", "类案", "依据", "能不能", "是否", "责任", "风险",
         "解除合同", "违法解除", "拖欠工资", "损害赔偿", "工伤认定",
@@ -49,7 +49,7 @@ class CasePlannerAgent:
     def run(self, state: Dict[str, Any]) -> Dict[str, Any]:
         case_file = state.get("case_file") or {}
         text = self._collect_text(state)
-        tasks = self._plan_tasks(text, case_file)
+        tasks = self._plan_tasks(text, case_file, state.get("require_research", False))
 
         state = merge_state(state, {
             "case_plan": [task.to_dict() for task in tasks],
@@ -63,7 +63,7 @@ class CasePlannerAgent:
             result=f"生成任务计划 {len(tasks)} 个",
         )
 
-    def _plan_tasks(self, text: str, case_file: Dict[str, Any]) -> List[CaseTask]:
+    def _plan_tasks(self, text: str, case_file: Dict[str, Any], require_research=False) -> List[CaseTask]:
         tasks = [
             CaseTask(
                 task_id="task_claim_analysis",
@@ -74,11 +74,11 @@ class CasePlannerAgent:
             )
         ]
 
-        if self._has_any(text, self.RESEARCH_KEYWORDS):
+        if self._has_any(text, self.RESEARCH_KEYWORDS) or require_research:
             tasks.append(CaseTask(
                 task_id="task_legal_research",
                 task_type="legal_research",
-                tool_name="LegalResearchStub",
+                tool_name="CaseLegalResearchAgent",
                 reason="需要检索或整理法律依据、类案和风险提示。",
                 priority=2,
                 depends_on=["task_claim_analysis"],

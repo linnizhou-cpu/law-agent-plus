@@ -1,4 +1,9 @@
 # Python
+.venv/
+.law-agent/
+case_state.json
+*.safetensors
+*.onnx
 __pycache__/
 *.py[cod]
 *.pyo

@@ -11,7 +11,7 @@
 """
 
 from typing import Type, Dict, Any, List, ClassVar
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 from langchain_core.tools import BaseTool
 from openai import OpenAI
 import json
@@ -55,8 +55,7 @@ class AnalyzeQueryTool(BaseTool):
     llm_client: OpenAI = Field(exclude=True)
     llm_model: str = Field(default="qwen-plus")
 
-    class Config:
-        arbitrary_types_allowed = True
+    model_config = ConfigDict(arbitrary_types_allowed=True)
 
     def _run(self, query: str) -> Dict[str, Any]:
         """
@@ -138,8 +137,7 @@ class ClassifyIntentTool(BaseTool):
     REASONING_KEYWORDS: ClassVar[List[str]] = ["为什么", "如何", "怎么", "分析", "比较", "关系", "区别", "适用"]
     ADVICE_KEYWORDS: ClassVar[List[str]] = ["怎么办", "如何处理", "能不能", "是否", "应该", "建议"]
 
-    class Config:
-        arbitrary_types_allowed = True
+    model_config = ConfigDict(arbitrary_types_allowed=True)
 
     def _run(self, query: str) -> Dict[str, Any]:
         """
@@ -278,8 +276,7 @@ class ExtractEntitiesTool(BaseTool):
     llm_client: OpenAI = Field(exclude=True)
     llm_model: str = Field(default="qwen-plus")
 
-    class Config:
-        arbitrary_types_allowed = True
+    model_config = ConfigDict(arbitrary_types_allowed=True)
 
     def _run(self, query: str) -> Dict[str, Any]:
         """

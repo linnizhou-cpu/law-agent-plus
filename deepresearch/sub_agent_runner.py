@@ -70,7 +70,6 @@ class SubAgentRunner:
         """
         self.executor_map = executor_map
         self.max_parallel = max_parallel
-        self._semaphore: Optional[asyncio.Semaphore] = None
 
     async def run_parallel(
         self,
@@ -87,7 +86,7 @@ class SubAgentRunner:
         Returns:
             所有任务的执行结果列表
         """
-        self._semaphore = asyncio.Semaphore(self.max_parallel)
+        semaphore = asyncio.Semaphore(self.max_parallel)
         completed: Dict[str, ResearchResult] = {}
 
         # 按优先级排序
@@ -106,7 +105,7 @@ class SubAgentRunner:
 
             # 并行执行当前批次
             batch_results = await asyncio.gather(
-                *[self._run_single(task) for task in runnable],
+                *[self._run_single(task, semaphore) for task in runnable],
                 return_exceptions=False,
             )
             for result in batch_results:
@@ -132,24 +131,23 @@ class SubAgentRunner:
             所有任务的执行结果列表
         """
         try:
-            loop = asyncio.get_event_loop()
-            if loop.is_running():
-                # 已在事件循环中，用线程池跑新循环（避免嵌套）
-                import concurrent.futures
-                with concurrent.futures.ThreadPoolExecutor() as pool:
-                    future = pool.submit(asyncio.run, self.run_parallel(tasks))
-                    return future.result()
-            return loop.run_until_complete(self.run_parallel(tasks))
+            asyncio.get_running_loop()
         except RuntimeError:
             return asyncio.run(self.run_parallel(tasks))
+
+        # Keep errors from task execution outside the event-loop detection block.
+        # Retrying on RuntimeError here could execute side effects twice.
+        import concurrent.futures
+        with concurrent.futures.ThreadPoolExecutor(max_workers=1) as pool:
+            return pool.submit(asyncio.run, self.run_parallel(tasks)).result()
 
     # -------------------------------------------------------------------------
     # 内部辅助方法
     # -------------------------------------------------------------------------
 
-    async def _run_single(self, task: ResearchTask) -> ResearchResult:
+    async def _run_single(self, task: ResearchTask, semaphore: asyncio.Semaphore) -> ResearchResult:
         """在 semaphore 限制下执行单个任务"""
-        async with self._semaphore:
+        async with semaphore:
             task.status = "running"
             start = time.monotonic()
             try:

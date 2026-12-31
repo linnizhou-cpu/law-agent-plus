@@ -134,7 +134,16 @@ class ClaimElementAnalyzer:
         case_type = case_file.case_type or ""
         causes = " ".join(case_file.cause_of_action)
 
+        domains = {domain for t in self.templates for domain in t.get("domains", [])}
         for template in self.templates:
+            if case_type == "其他":
+                continue
+            if template.get("claim_type") == "工伤认定" and not any(
+                k in text for k in ("上下班途中", "通勤", "上班路上", "下班路上")
+            ):
+                continue
+            if case_type in domains and case_type not in template.get("domains", []):
+                continue
             trigger_hits = sum(2 for keyword in template.get("trigger_keywords", []) if keyword in text)
             basis_hits = sum(1 for basis in template.get("legal_basis", []) if basis in text)
             element_fact_hits = sum(
@@ -145,7 +154,7 @@ class ClaimElementAnalyzer:
             )
 
             # 只靠领域相同不足以生成请求权，否则劳动争议会误召回工伤等相邻模板。
-            if trigger_hits == 0 and basis_hits == 0 and element_fact_hits < 2:
+            if trigger_hits == 0 and basis_hits == 0 and (case_type in domains or element_fact_hits < 2):
                 continue
 
             score = 0
@@ -222,6 +231,8 @@ class ClaimElementAnalyzer:
     ) -> List[EvidenceItem]:
         hits: List[EvidenceItem] = []
         for evidence in evidence_items:
+            if re.match(r"^(没有|未提供|缺少|无|待补|暂无)", evidence.name):
+                continue
             haystack = f"{evidence.name} {evidence.evidence_type} {evidence.content_summary}"
             if any(keyword and keyword in haystack for keyword in keywords):
                 hits.append(evidence)

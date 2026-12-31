@@ -10,13 +10,11 @@
 
 from __future__ import annotations
 
-import re
 from typing import Any, Dict, List, Optional
 
 from agents.claim_element_agent import ClaimElementAgent
 from agents.evidence_gap_agent import EvidenceGapAgent
 from agents.case_legal_research_agent import CaseLegalResearchAgent
-from case_models import EvidenceItem
 from state.legal_state import add_agent_output, merge_state
 from tools.damages_calculator import DamagesCalculator
 from tools.limitation_calculator import LimitationCalculator
@@ -55,7 +53,8 @@ class CaseToolExecutorAgent:
 
             result = self._execute_task(task, state)
             task_results[task_id] = result
-            completed.add(task_id)
+            if result.get("success"):
+                completed.add(task_id)
             executed_now.append(task_id)
 
             if task.get("task_type") == "claim_analysis":
@@ -85,7 +84,7 @@ class CaseToolExecutorAgent:
             "task_results": task_results,
             "completed_tasks": list(completed),
             "current_agent": "tool_executor",
-            "next_agent": "case_verifier",
+            "next_agent": "citation_verifier",
         })
         return add_agent_output(
             state,
@@ -132,7 +131,9 @@ class CaseToolExecutorAgent:
 
     def _execute_limitation_check(self, state: Dict[str, Any]) -> Dict[str, Any]:
         case_type = state.get("case_type") or (state.get("case_file") or {}).get("case_type") or "普通民事纠纷"
-        damage_date = self._extract_date(state)
+        damage_date = (state.get("case_elements") or {}).get("limitation_start")
+        if not damage_date:
+            return {"success": False, "message": "请核实适用的时效类型及起算日，案发日不能自动当作起算日。"}
         result = self.limitation_calculator.calculate(
             case_type=case_type,
             damage_date=damage_date,
@@ -152,19 +153,23 @@ class CaseToolExecutorAgent:
     def _execute_damages_estimate(self, state: Dict[str, Any]) -> Dict[str, Any]:
         text = self._collect_text(state)
         case_type = state.get("case_type", "")
-        amount = self._extract_amount(text)
+        inputs = state.get("case_elements") or {}
 
         if "劳动" in case_type or "工资" in text or "辞退" in text:
+            years = inputs.get("work_years")
+            wage = inputs.get("average_monthly_wage")
+            kind = inputs.get("dispute_type")
+            if not years or not wage or kind not in {"illegal_termination", "economic_compensation"}:
+                return {"success": False, "message": "请确认工龄、平均月工资以及赔偿或补偿的计算口径。"}
             result = self.damages_calculator.calculate_labor_dispute(
-                work_years=self._extract_work_years(text) or 1,
-                average_monthly_wage=amount or 8000,
-                dispute_type="illegal_termination" if "辞退" in text or "解除" in text else "economic_compensation",
+                work_years=years, average_monthly_wage=wage, dispute_type=kind,
             )
         elif "合同" in case_type or "违约" in text or "付款" in text:
+            if not inputs.get("contract_amount") or inputs.get("actual_loss") is None or "违约金" in text:
+                return {"success": False, "message": "请核对合同价款、实际损失和违约金约定，已付款不能直接视为损失。"}
             result = self.damages_calculator.calculate_contract_breach(
-                contract_amount=amount or 100000,
-                breach_type="liquidated_damages" if "违约金" in text else "actual_loss",
-                actual_loss=amount,
+                contract_amount=inputs["contract_amount"], breach_type="actual_loss",
+                actual_loss=inputs["actual_loss"],
             )
         else:
             return {
@@ -197,30 +202,3 @@ class CaseToolExecutorAgent:
             " ".join(str(item.get("content_summary", "")) for item in case_file.get("evidence_items", [])),
         ]
         return "\n".join(parts)
-
-    def _extract_date(self, state: Dict[str, Any]) -> Optional[str]:
-        text = self._collect_text(state)
-        match = re.search(r"(20\d{2})[-年/.](\d{1,2})[-月/.](\d{1,2})", text)
-        if not match:
-            return None
-        year, month, day = match.groups()
-        return f"{int(year):04d}-{int(month):02d}-{int(day):02d}"
-
-    def _extract_amount(self, text: str) -> Optional[float]:
-        wan_match = re.search(r"(\d+(?:\.\d+)?)\s*万", text)
-        if wan_match:
-            return float(wan_match.group(1)) * 10000
-        yuan_match = re.search(r"(\d+(?:\.\d+)?)\s*元", text)
-        if yuan_match:
-            return float(yuan_match.group(1))
-        return None
-
-    def _extract_work_years(self, text: str) -> Optional[float]:
-        mapping = {"一年": 1, "两年": 2, "二年": 2, "三年": 3, "四年": 4, "五年": 5}
-        for keyword, years in mapping.items():
-            if keyword in text:
-                return float(years)
-        match = re.search(r"工作\s*(\d+(?:\.\d+)?)\s*年", text)
-        if match:
-            return float(match.group(1))
-        return None

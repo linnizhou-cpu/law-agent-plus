@@ -28,8 +28,13 @@ class CaseVerifierAgent:
         citation_report = state.get("citation_report") or {}
 
         clarification_questions = self._build_clarification_questions(evidence_gaps)
+        for task in missing_tasks:
+            result = (state.get("task_results") or {}).get(task.get("task_id"), {})
+            if result.get("message"):
+                clarification_questions.append(result["message"])
         repair_tasks = self._build_repair_tasks(missing_tasks, evidence_gaps, state)
-        is_complete = not missing_tasks and not repair_tasks
+        is_complete = not (missing_tasks or repair_tasks or clarification_questions
+                           or citation_report.get("needs_human_review"))
 
         verification = {
             "is_complete": is_complete,
@@ -48,8 +53,8 @@ class CaseVerifierAgent:
             "clarification_questions": clarification_questions,
             "repair_tasks": repair_tasks,
             "current_agent": "case_verifier",
-            "next_agent": "end" if is_complete or clarification_questions else "tool_executor",
-            "is_complete": is_complete or bool(clarification_questions),
+            "next_agent": "end" if is_complete else "human_review",
+            "is_complete": is_complete,
         })
         return add_agent_output(
             state,
@@ -84,7 +89,7 @@ class CaseVerifierAgent:
             return [{
                 "task_id": "task_legal_research_repair",
                 "task_type": "legal_research",
-                "tool_name": "LegalResearchStub",
+                "tool_name": "CaseLegalResearchAgent",
                 "reason": "请求权已有结果但缺少法律依据整理，补充研究摘要。",
                 "priority": 90,
                 "depends_on": ["task_claim_analysis"],
