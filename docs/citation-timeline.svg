@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="304" viewBox="0 0 1120 304" role="img" aria-labelledby="title desc">
+  <title id="title">同一买卖合同纠纷的两次引用核验</title>
+  <desc id="desc">只改变法规筛选日期。2020 年 12 月 31 日，五项候选条号均未匹配，保留五条历史线索。2021 年 1 月 1 日，五项条号全部匹配，仍需复核原文。</desc>
+  <defs>
+    <linearGradient id="ink" x2="1" y2="1"><stop stop-color="#102635"/><stop offset="1" stop-color="#113d43"/></linearGradient>
+    <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M0 30V0H30" stroke="#92d9d3" opacity=".09" fill="none"/></pattern>
+  </defs>
+  <rect width="1120" height="304" rx="22" fill="url(#ink)"/>
+  <rect width="1120" height="304" rx="22" fill="url(#grid)"/>
+  <g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" fill="#f4f9f9">
+    <g stroke="#8bbebf" stroke-width="1.5" fill="none" opacity=".5">
+      <circle cx="73" cy="171" r="122"/><circle cx="73" cy="171" r="143"/><circle cx="73" cy="171" r="164"/>
+    </g>
+    <g transform="translate(47 57)">
+      <rect width="232" height="182" rx="9" fill="#28545b" transform="rotate(-7 116 91)"/>
+      <rect width="232" height="182" rx="9" fill="#d5eae6" transform="rotate(-3 116 91)"/>
+      <rect width="232" height="182" rx="9" fill="#f4f8f6"/>
+      <path d="M23 54H209M23 141H209" stroke="#adc4be" stroke-width="1.5"/>
+      <text x="23" y="36" fill="#24695f" font-family="Arial, sans-serif" font-size="15" font-weight="bold" letter-spacing="2">CASE / 01</text>
+      <text x="23" y="93" font-size="25" font-weight="bold" fill="#163847">买卖合同纠纷</text>
+      <text x="23" y="122" font-size="18" fill="#365360">解除合同、赔偿损失</text>
+      <text x="23" y="168" font-size="16" fill="#24695f">5 项候选引用</text>
+    </g>
+    <path d="M279 150H316V56H1065" stroke="#77b1b5" stroke-width="2" fill="none"/>
+    <circle cx="361" cy="56" r="8" fill="#f8c882" stroke="#122e39" stroke-width="4"/>
+    <circle cx="750" cy="56" r="8" fill="#7ae1c6" stroke="#122e39" stroke-width="4"/>
+    <g font-size="21" font-family="Arial, sans-serif" letter-spacing="2" font-weight="bold">
+      <text x="351" y="95" fill="#ffd597">2020-12-31</text>
+      <text x="740" y="95" fill="#96edda">2021-01-01</text>
+    </g>
+    <path d="M700 83V253" stroke="#476670"/>
+    <g font-family="Georgia, serif" font-size="67">
+      <text x="351" y="173">0 / 5</text><text x="740" y="173">5 / 5</text>
+    </g>
+    <g font-size="20" fill="#b4cece"><text x="512" y="168">条号匹配</text><text x="901" y="168">条号匹配</text></g>
+    <g fill="#ffd597"><rect x="353" y="197" width="52" height="6" rx="3"/><rect x="413" y="197" width="52" height="6" rx="3"/><rect x="473" y="197" width="52" height="6" rx="3"/><rect x="533" y="197" width="52" height="6" rx="3"/><rect x="593" y="197" width="52" height="6" rx="3"/></g>
+    <g fill="#96edda"><rect x="742" y="197" width="52" height="6" rx="3"/><rect x="802" y="197" width="52" height="6" rx="3"/><rect x="862" y="197" width="52" height="6" rx="3"/><rect x="922" y="197" width="52" height="6" rx="3"/><rect x="982" y="197" width="52" height="6" rx="3"/></g>
+    <g font-size="21"><text x="351" y="244">保留 5 条历史线索</text><text x="740" y="244">核对原文和适用条件</text></g>
+  </g>
+</svg>
